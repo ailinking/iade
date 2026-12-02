@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D05 · C# OOP · Unity Graphics &amp; Input · Digital Aesthetics</title><link rel="stylesheet" href="../assets/study.css"><script defer src="../assets/lesson.js"></script></head><body class="lesson-page"><main class="lesson-wrap"><div class="back-home"><a href="../../../../index.html">← Study Studio / 返回学习主页</a></div><header class="lesson-hero"><div class="eyebrow">Semester 01 · Day 5 / 30</div><h1>C# OOP · Unity Graphics &amp; Input · Digital Aesthetics</h1><div class="meta"><span>2026-11-30 · Lisbon</span><span>4.5 h / 小时</span><span>Target 14/20 / 目标</span><span>Adapted / 改编</span></div><p>Complete daily materials in one page · 中文与 English · 学习、练习、复习与自测</p></header><nav class="toc" aria-label="Lesson sections / 课程导航"><a href="#section-1">Session A / 时段 A</a><a href="#section-2">Session B / 时段 B</a><a href="#section-3">Session C / 时段 C</a><a href="#section-4">Daily assessment / 每日测验</a><a href="#section-5">End-of-day / 结束验收</a><a href="#section-6">References and limitations / 资料与限制</a><a href="#interactive-lab">Lab / 互动</a><a href="#answer-key">Answers / 答案</a></nav><article class="content"><p>Adapted from delivered D05 / 已发送教程仓库改编版。</p>
+<p>Lisbon local time · 4.5 hours · Target 14/20 / 里斯本时间，目标14/20。</p>
+<p><a href="../README.md">Daily index / 日索引</a> · <a href="../../study-plan.md">Study plan / 原计划</a> · <a href="../../assessment.md">Assessment / 考纲</a> · <a href="#answer-key">Answers / 答案</a> · <a href="../D05/interactive.html">Interactive lab / 互动实验</a> (download and open locally / 下载后本地打开；GitHub Markdown 不执行 JavaScript)。</p>
+<h2 id="section-1" class="session">Session A — 09:00–11:00 | Fundamentals of Programming</h2>
+<p><strong>Timeline / 学习步骤:</strong> 09:00–09:10 recall；09:10–09:25 class/object；09:25–09:40 constructors；09:40–09:55 encapsulation；09:55–10:00 break；10:00–10:15 abstraction；10:15–10:30 example；10:30–10:45 lab；10:45–10:55 practice；10:55–11:00 review.</p>
+<p>Class defines structure and behavior; object is an instance with independent state. Constructor initializes instance, shares class name, has no return type. Encapsulation controls access and protects valid state; abstraction exposes essential operations and hides unnecessary implementation. / 类定义结构行为，对象是实例，构造函数初始化无返回类型，封装保护状态，抽象隐藏不必要细节。</p>
+<figure class="diagram"><figcaption>Concept diagram / 概念示意图</figcaption><div class="diagram-scroll"><svg viewBox="0 0 680 136" role="img" aria-label="Robot · 类 / Class
+Name, Energy
+Move(), Recharge() → Instances / 对象
+Alpha · Beta"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#648a82"/></marker></defs><path d="M316 49 L340 49" fill="none" stroke="#648a82" stroke-width="1.7" marker-end="url(#arrow)"/><rect x="20" y="16" width="296" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="168" y="36" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="11">Robot · 类 / Class</text><text x="168" y="53" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="11">Name, Energy</text><text x="168" y="70" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="11">Move(), Recharge()</text><rect x="340" y="16" width="296" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="488" y="44.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Instances / 对象</text><text x="488" y="61.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Alpha · Beta</text></svg></div><div class="edge-list">Robot · 类 / Class → Instances / 对象 · creates / 创建</div></figure>
+<div class="codeblock"><div class="codehead">csharp</div><pre><code>using System;
+class Robot {
+ public string Name {get;}
+ public int Energy {get;private set;}
+ public Robot(string name,int energy){Name=name;Energy=Math.Clamp(energy,0,100);}
+ public void Move(){
+  if(Energy&gt;=10){Energy-=10;Console.WriteLine(Name+&quot; is moving.&quot;);}
+  else Console.WriteLine(&quot;Not enough energy.&quot;);
+ }
+ public void Recharge(int amount){if(amount&gt;0)Energy+=Math.Min(amount,100-Energy);}
+}
+class Program {
+ static void Main(){
+  Robot a=new(&quot;Alpha&quot;,80),b=new(&quot;Beta&quot;,50);
+  a.Move();a.Recharge(40);b.Move();
+  Console.WriteLine(a.Energy);Console.WriteLine(b.Energy);
+ }
+}</code></pre></div>
+<p>Output Alpha is moving, Beta is moving, 100,40. State trace Alpha 80→70→100; Beta 50→40. / 独立状态。<br><strong>Independent / 独立:</strong> Player class Name, Health private setter, constructor clamps 0–100; TakeDamage and Heal reject negative values; create two instances and verify independent health. / 玩家类封装生命值并测试。</p>
+<hr>
+<h2 id="section-2" class="session">Session B — 14:00–15:30 | Fundamentals of Programming</h2>
+<p><strong>Timeline / 学习步骤:</strong> 14:00–14:15 RGBA；14:15–14:30 coordinates；14:30–14:45 scene；14:45–14:50 break；14:50–15:05 controller；15:05–15:20 practice；15:20–15:30 debug.</p>
+<p>RGB describes color, alpha opacity. Unity Color commonly uses 0–1 floats. Actual transparency depends on material blending. X horizontal, Y vertical in 2D world. Time.deltaTime converts per-second speed into per-frame movement; normalizing diagonal input avoids √2 speed increase. / RGB与不透明度，坐标，时间步长与归一化。<br>Create Unity 2D Square sprite named Player at origin. Attach PlayerController.cs:</p>
+<div class="codeblock"><div class="codehead">csharp</div><pre><code>using UnityEngine;
+public class PlayerController:MonoBehaviour{
+ public float speed=3f;
+ private SpriteRenderer sprite;
+ void Start(){sprite=GetComponent&lt;SpriteRenderer&gt;();sprite.color=Color.yellow;}
+ void Update(){
+  float x=Input.GetAxisRaw(&quot;Horizontal&quot;),y=Input.GetAxisRaw(&quot;Vertical&quot;);
+  Vector3 direction=new Vector3(x,y,0).normalized;
+  transform.position+=direction*speed*Time.deltaTime;
+  if(Input.GetMouseButtonDown(0))sprite.color=Color.red;
+  if(Input.GetMouseButtonDown(1))sprite.color=new Color(0f,0f,1f,.5f);
+  if(Input.GetKeyDown(KeyCode.Space)){transform.position=Vector3.zero;sprite.color=Color.yellow;}
+ }
+}</code></pre></div>
+<p>Play mode: WASD/arrows move, left click red, right click translucent blue, Space reset. Legacy Input Manager required; adapt if using new Input System. / 测试方向键鼠标与空格；旧输入系统配置。<br><strong>Independent / 独立:</strong> speed5, G green, clamp X−5..5 and Y−3..3, explain diagonal normalization. / 修改速度、颜色、边界及解释。</p>
+<hr>
+<h2 id="section-3" class="session">Session C — 20:00–21:00 | Digital Aesthetics</h2>
+<p><strong>Timeline / 学习步骤:</strong> 20:00–20:10 awareness；20:10–20:20 experience；20:20–20:30 interface comparison；20:30–20:40 VR；20:40–20:50 essay；20:50–21:00 quiz.</p>
+<p>Aesthetic awareness means noticing and evaluating form, color, composition and sound. Aesthetic experience involves perception, emotion, cognition and interaction. / 审美意识识别评价特征；体验包含感知、情感、认知和交互。<br>Compare a restrained music interface with negative space/simple geometry and a saturated futuristic design with luminous effects. Calmness or energy may be suggested, but audience and context matter. / 极简与未来感界面可能传达不同情绪，非普遍必然。<br>VR exhibition: artwork changes color and spatial audio as visitors approach. Embodiment, presence and feedback can shape experience; excessive stimulation or motion discomfort can reduce accessibility. / VR距离反馈改变色彩声音；身体参与及临场感影响体验，过度刺激可能不适。<br><strong>Independent / 独立:</strong> write 80–120 English words comparing interactive VR and static images with one disadvantage. Use definition→observation→interpretation→critique. / 定义观察解释批判。</p>
+<h2 id="section-4">Daily assessment / 每日测验</h2>
+<p>Answer independently before revealing the answer key below. / 先独立完成再看答案。</p>
+<ol><li>Object is? / 对象是？<ul><li>A. Class definition</li><li>B. Instance of class</li><li>C. Same as class</li></ul></li><li>Valid constructor? / 正确构造函数？<ul><li>A. public void Robot()</li><li>B. public int Robot()</li><li>C. public Robot()</li></ul></li><li>Restrict writes? / 限制写入？<ul><li>A. get; private set;</li><li>B. public field</li><li>C. get; set;</li></ul></li><li>A80 B50, A moves −10. B? / B多少？<ul><li>A. 40</li><li>B. 70</li><li>C. 50</li></ul></li><li>Semi-transparent red? / 半透明红？<ul><li>A. 0,1,0,.5</li><li>B. 1,0,0,.5</li><li>C. 1,0,0,1</li></ul></li><li>deltaTime helps? / 作用？<ul><li>A. Color</li><li>B. Frame-rate independence</li><li>C. Size</li></ul></li><li>Aesthetics only visual beauty? / 仅视觉漂亮？<ul><li>A. True</li><li>B. False</li></ul></li><li>Abstraction? / 抽象？<ul><li>A. Expose everything</li><li>B. Call Move without internals</li><li>C. Remove methods</li></ul></li></ol>
+<h2 id="section-5">End-of-day / 结束验收</h2>
+<p>Save independent code/calculations, English written response, test evidence and error log locally. Mark corresponding tasks manually only after completion. / 保存代码、手算、英文论述、运行证据与错题；完成后手动勾选对应学习任务。</p>
+<p>Review D−1 and D−3 when within study cycle; D−7 starts D08. Recall without notes, retest incorrect questions, target 14/20; do not infer mastery from reading. / 周期内回忆前1/3天，D08起前7天；闭卷重做，未达标补弱。</p>
+<p>Error log / 错题模板: Question → My answer → Root cause → Correction → Retest. / 原题→我的答案→原因→修正→重测。</p>
+<h2 id="section-6">References and limitations / 资料与限制</h2>
+<p><a href="../../courses/01-fundamentals-of-programming/README.md">Fundamentals of Programming</a> · <a href="../../courses/04-digital-aesthetics/README.md">Digital Aesthetics</a>. Original course PDFs and private messages are not republished. Code examples are expected to run with the specified environments but not executed in this archival operation; interactive HTML is an original portable reconstruction, not an actual runtime. Historical task completion is not inferred. / 不公开原始讲义及私人消息；代码未实际运行；互动网页为移植版模拟器；不推断学习完成状态。</p>
+<hr>
+<h2 id="interactive-lab">Interactive lab & quiz / 互动实验与测验</h2><p>Original portable simulation; not the actual programming runtime. / 原创便携模拟，并非实际编程运行环境。</p><details class="lab-details" open><summary>Open interactive lab / 展开互动实验</summary><div class="lab-section"><div class="lab-header"><p>Works locally · no account / 本地运行，无需账户</p><a class="btn" href="../D05/interactive.html" target="_blank" rel="noopener">Open standalone lab / 独立实验 ↗</a></div><iframe sandbox="allow-scripts" loading="lazy" class="lab-frame" title="D05 interactive lab / 互动实验" src="../D05/interactive.html"></iframe></div></details>
+<h2 id="answer-key">Answer key / 答案与评分</h2>
+<details>
+<summary>Reveal after independent work / 独立完成后展开答案</summary>
+<p>Open only after independent work. / 独立作答后查看。</p>
+<p>A（10）: Player constructor clamps health; public read-only Name, private set Health; TakeDamage positive amount subtract min(amount,Health); Heal positive amount add min(amount,100−Health). Example A80 damage30 heal100→100; B50 stays50. / 构造、封装、行为和独立状态。Each class/properties, constructor, encapsulation, methods, tests 2.<br>B（10）: set speed5; <code>if(Input.GetKeyDown(KeyCode.G))sprite.color=Color.green;</code> after movement <code>Vector3 p=transform.position;p.x=Mathf.Clamp(p.x,-5f,5f);p.y=Mathf.Clamp(p.y,-3f,3f);transform.position=p;</code> Normalization scales diagonal length √2 to1. / 归一化防止约41.4%更快。Speed2 G2 bounds3 explanation3.<br>C（4）: VR aesthetic experience involves movement, exploration, color and spatial sound, producing presence. Unlike static images the visitor can affect the environment. Excess stimulation may cause discomfort; balance expressive feedback and accessibility. / 交互反馈、临场感及可访问性限制。Concept, example, mechanism, critique 1 each.</p>
+<h2 id="section-7">Objective quiz / 客观题</h2>
+<ol><li>B — Instance of class. Object is an instance. / 类的实例。</li><li>C — public Robot(). No return type. / 无返回类型。</li><li>A — get; private set;. Private setter. / 私有 setter。</li><li>C — 50. Independent state. / 状态独立。</li><li>B — 1,0,0,.5. Red=1 alpha=.5. / 红1透明度参数.5。</li><li>B — Frame-rate independence. Speed × time. / 速度乘时间。</li><li>B — False. Includes experience and interaction. / 还包括体验交互。</li><li>B — Call Move without internals. Essential interface. / 暴露必要接口。</li></ol>
+<p>Score proportionally to 20 points (D05–D07 objective section 16 points, written response 4). / 按正确率换算20分（D05–D07客观16，开放4）。</p>
+</details>
+<p><a href="../D05/README.md">Optional individual files / 分项文件</a> · <a href="../D05/interactive.html">Interactive browser lab / 浏览器互动实验</a></p></article><p class="back-home"><a href="../../../../index.html">← All study days / 全部日期</a></p></main></body></html>

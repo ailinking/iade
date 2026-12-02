@@ -1,0 +1,4 @@
+"use strict";
+const frames=[...document.querySelectorAll("iframe.lab-frame")];window.addEventListener("message",e=>{const f=frames.find(x=>x.contentWindow===e.source);if(f&&e.data&&e.data.type==="iade-lab-height"&&Number.isFinite(e.data.height))f.style.height=Math.max(350,Math.min(20000,Math.ceil(e.data.height)+8))+"px"});
+document.querySelectorAll(".codeblock").forEach(box=>{const head=box.querySelector(".codehead"),code=box.querySelector("code");if(!head||!code)return;const b=document.createElement("button");b.type="button";b.textContent="Copy / 复制";b.onclick=async()=>{try{await navigator.clipboard.writeText(code.textContent);b.textContent="Copied / 已复制"}catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(code);sel.removeAllRanges();sel.addRange(r);b.textContent="Selected — Ctrl/Cmd+C / 已选中"} };head.append(b)});
+if(window.top!==window.self)document.querySelectorAll(".back-home").forEach(n=>n.hidden=true);

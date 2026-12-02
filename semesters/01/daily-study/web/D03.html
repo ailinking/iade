@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D03 · Data structures · Interactive Media Project · Visual Perception</title><link rel="stylesheet" href="../assets/study.css"><script defer src="../assets/lesson.js"></script></head><body class="lesson-page"><main class="lesson-wrap"><div class="back-home"><a href="../../../../index.html">← Study Studio / 返回学习主页</a></div><header class="lesson-hero"><div class="eyebrow">Semester 01 · Day 3 / 30</div><h1>Data structures · Interactive Media Project · Visual Perception</h1><div class="meta"><span>2026-11-28 · Lisbon</span><span>4.5 h / 小时</span><span>Target 14/20 / 目标</span><span>Adapted / 改编</span></div><p>Complete daily materials in one page · 中文与 English · 学习、练习、复习与自测</p></header><nav class="toc" aria-label="Lesson sections / 课程导航"><a href="#section-1">Session A / 时段 A</a><a href="#section-4">Session B / 时段 B</a><a href="#section-5">Session C / 时段 C</a><a href="#section-6">Daily assessment / 每日测验</a><a href="#section-7">End-of-day / 结束验收</a><a href="#section-8">References and limitations / 资料与限制</a><a href="#interactive-lab">Lab / 互动</a><a href="#answer-key">Answers / 答案</a></nav><article class="content"><p>Adapted from the delivered D03 chat tutorial / 根据已发送 D03 教程改编为仓库版本；保留核心例题、练习和评分，非逐字聊天导出。</p>
+<p>Lisbon local time · 4.5 hours · Target 14/20 / 里斯本时间，目标14/20。</p>
+<p><a href="../README.md">Daily index / 日索引</a> · <a href="../../study-plan.md">Study plan / 原计划</a> · <a href="../../assessment.md">Assessment / 考纲</a> · <a href="#answer-key">Answers / 答案</a> · <a href="../D03/interactive.html">Interactive lab / 互动实验</a> (download and open locally / 下载后本地打开；GitHub Markdown 不执行 JavaScript)。</p>
+<h2 id="section-1" class="session">Session A — 09:00–11:00 | Fundamentals of Programming</h2>
+<p><strong>Timeline / 学习步骤:</strong> 09:00–09:10 recall；09:10–09:20 data structures；09:20–09:35 arrays；09:35–09:50 2D arrays；09:50–10:05 lists；10:05–10:10 break；10:10–10:25 dictionaries；10:25–10:40 shop；10:40–10:55 exercises；10:55–11:00 review.</p>
+<p>数据结构组织和访问数据。数组长度固定且从0开始；二维数组用行列索引；List 长度可变；Dictionary 通过唯一键访问，值可以重复。<br>Data structures organize and access data. Arrays are fixed-length and zero-indexed; rectangular arrays use row and column indices; lists resize dynamically; dictionaries use unique keys, while values can repeat.</p>
+<div class='table-wrap'><table><thead><tr><th scope='col'>Structure</th><th scope='col'>Access / 访问</th><th scope='col'>Length / 长度</th></tr></thead><tbody><tr><td>Array</td><td>index</td><td>fixed</td></tr><tr><td>2D array</td><td>row,column</td><td>fixed</td></tr><tr><td>List</td><td>index</td><td>dynamic</td></tr><tr><td>Dictionary</td><td>key</td><td>dynamic</td></tr></tbody></table></div>
+<div class="codeblock"><div class="codehead">csharp</div><pre><code>using System;
+using System.Collections.Generic;
+int[] scores = {12,15,8,17,14};
+Console.WriteLine(scores[0]); // 12
+scores[2]=10;
+int[,] map = {{0,0,1,0},{1,0,0,0},{0,0,1,2}};
+Console.WriteLine(map[2,3]); // 2
+for (int r=0;r&lt;map.GetLength(0);r++)
+{
+    for (int c=0;c&lt;map.GetLength(1);c++)
+        Console.Write(map[r,c]+&quot; &quot;);
+    Console.WriteLine();
+}
+var inventory = new List&lt;string&gt;{&quot;Key&quot;,&quot;Potion&quot;,&quot;Sword&quot;};
+inventory.Remove(&quot;Potion&quot;); // Sword shifts to index 1
+var servers = new Dictionary&lt;string,int&gt;{{&quot;Node-A&quot;,8},{&quot;Node-B&quot;,12}};
+if (servers.TryGetValue(&quot;Node-D&quot;,out int ram)) Console.WriteLine(ram);
+else Console.WriteLine(&quot;Server not found&quot;);</code></pre></div>
+<p>Use Length for arrays, Count for lists, GetLength for dimensions. Missing keys should be checked with TryGetValue. / 数组 Length、列表 Count、矩阵 GetLength；缺失键安全读取。</p>
+<h3 id="section-2">Shop worked example / 道具商店</h3>
+<div class="codeblock"><div class="codehead">csharp</div><pre><code>using System;
+using System.Collections.Generic;
+string[] products={&quot;Potion&quot;,&quot;Sword&quot;,&quot;Shield&quot;};
+Dictionary&lt;string,int&gt; prices=new(){{&quot;Potion&quot;,10},{&quot;Sword&quot;,50},{&quot;Shield&quot;,30}};
+List&lt;string&gt; inventory=new();
+int gold=60;
+foreach(string product in products)
+{
+    int price=prices[product];
+    if(gold&gt;=price){gold-=price;inventory.Add(product);Console.WriteLine($&quot;Bought: {product}&quot;);}
+    else Console.WriteLine($&quot;Cannot afford: {product}&quot;);
+}
+Console.WriteLine($&quot;Remaining gold: {gold}&quot;);
+Console.WriteLine($&quot;Items: {inventory.Count}&quot;);</code></pre></div>
+<p>Gold / 金币 60→50→0→0; purchases Potion, Sword; two items. Run in Rider or dotnet console. Change gold to 40 and predict output first. / 初始金币改40，先预测再运行。</p>
+<h3 id="section-3">Five independent questions / 五道独立练习</h3>
+<ol><li>int[] a={3,6,9,12}; a[1]=a[2]+1; output a[1], final index. / 输出与末索引。</li><li>int[,] a={{1,2,3},{4,5,6}}; value a[1,2], rows, columns. / 值与行列数。</li><li>int[] a={2,5,8,11}; sum even values with foreach; trace each iteration. / 追踪偶数和。</li><li>List&lt;string&gt; a=new(){&quot;A&quot;,&quot;B&quot;,&quot;C&quot;}; RemoveAt(0); Add(&quot;D&quot;); final list, Count, a[1]. / 最终列表。</li><li>Dictionary&lt;string,int&gt; a=new(){{&quot;A&quot;,5},{&quot;B&quot;,8}}; a[&quot;A&quot;]+=2; output and safe lookup C. / 输出并安全查找C。</li></ol>
+<hr>
+<h2 id="section-4" class="session">Session B — 14:00–15:30 | Project I</h2>
+<p><strong>Timeline / 学习步骤:</strong> 14:00–14:10 brief；14:10–14:20 requirements；14:20–14:30 pseudocode；14:30–14:40 wireframe；14:40–14:45 break；14:45–15:00 p5.js；15:00–15:10 Unity；15:10–15:25 challenge；15:25–15:30 review.</p>
+<p>Brief: create an interactive exhibition kiosk with three artworks, information on selection, and Reset. / 三件作品可点击显示信息并重置。Functional requirements describe behavior; non-functional requirements describe quality. Acceptance criteria must be testable. / 功能需求描述行为，非功能需求描述质量；验收可测试。</p>
+<figure class="diagram"><figcaption>Concept diagram / 概念示意图</figcaption><div class="diagram-scroll"><svg viewBox="0 0 680 136" role="img" aria-label="Idle / 初始: -1 → Click artwork / 点击作品 → Display selected information / 显示信息"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#648a82"/></marker></defs><path d="M209.33333333333334 49 L233.33333333333334 49" fill="none" stroke="#648a82" stroke-width="1.7" marker-end="url(#arrow)"/><path d="M422.6666666666667 49 L446.6666666666667 49" fill="none" stroke="#648a82" stroke-width="1.7" marker-end="url(#arrow)"/><path d="M446.6666666666667 49 L209.33333333333334 49" fill="none" stroke="#648a82" stroke-width="1.7" marker-end="url(#arrow)"/><rect x="20" y="16" width="189.33333333333334" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="114.66666666666667" y="53" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Idle / 初始: -1</text><rect x="233.33333333333334" y="16" width="189.33333333333334" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="328" y="53" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Click artwork / 点击作品</text><rect x="446.6666666666667" y="16" width="189.33333333333334" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="541.3333333333334" y="44.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Display selected information</text><text x="541.3333333333334" y="61.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">显示信息</text></svg></div><div class="edge-list">Idle / 初始: -1 → Click artwork / 点击作品<br>Click artwork / 点击作品 → Display selected information / 显示信息<br>Display selected information / 显示信息 → Idle / 初始: -1 · Reset / 重置</div></figure>
+<p>Sketch: title, three cards A/B/C, details, Reset. Click gaps should preserve state. / 草图包含标题、卡片、详情、重置；点击空白保持状态。</p>
+<div class="codeblock"><div class="codehead">javascript</div><pre><code>let selected=-1;
+let names=[&quot;Ocean&quot;,&quot;Forest&quot;,&quot;Sunset&quot;];
+let colors=[&quot;#5279B8&quot;,&quot;#42998E&quot;,&quot;#C66C64&quot;];
+let descriptions=[&quot;Calm and depth&quot;,&quot;Growth and nature&quot;,&quot;Warmth and transition&quot;];
+function setup(){createCanvas(360,300);textSize(16);}
+function draw(){
+  background(235);fill(30);text(&quot;Digital Art Exhibition&quot;,20,30);
+  for(let i=0;i&lt;names.length;i++){
+    let x=20+i*110;stroke(selected===i?0:180);strokeWeight(selected===i?4:1);
+    fill(colors[i]);rect(x,60,100,100,8);noStroke();fill(30);text(names[i],x,185);
+  }
+  fill(30);
+  if(selected===-1)text(&quot;Select an artwork&quot;,20,220);
+  else {text(names[selected],20,215);text(descriptions[selected],20,237);}
+  fill(210);rect(20,260,100,30,5);fill(30);text(&quot;Reset&quot;,45,280);
+}
+function mousePressed(){
+  if(mouseY&gt;=60&amp;&amp;mouseY&lt;160)for(let i=0;i&lt;names.length;i++){
+    let x=20+i*110;if(mouseX&gt;=x&amp;&amp;mouseX&lt;x+100){selected=i;return;}
+  }
+  if(mouseX&gt;=20&amp;&amp;mouseX&lt;120&amp;&amp;mouseY&gt;=260&amp;&amp;mouseY&lt;290)selected=-1;
+}</code></pre></div>
+<p>Run in p5.js Web Editor. setup initializes; draw renders state; mousePressed changes selected. / 初始化、绘制状态、事件更新。<br>Unity equivalent: create Canvas, three Buttons, Reset Button and TMP_Text. Attach:</p>
+<div class="codeblock"><div class="codehead">csharp</div><pre><code>using UnityEngine;
+using TMPro;
+public class ExhibitionController : MonoBehaviour {
+  public TMP_Text infoText;
+  string[] artworks={&quot;Ocean: Calm and depth&quot;,&quot;Forest: Growth and nature&quot;,&quot;Sunset: Warmth and transition&quot;};
+  void Start(){ResetSelection();}
+  public void SelectArtwork(int i){if(i&gt;=0&amp;&amp;i&lt;artworks.Length)infoText.text=artworks[i];}
+  public void ResetSelection(){infoText.text=&quot;Select an artwork&quot;;}
+}</code></pre></div>
+<p>Bind buttons to SelectArtwork(0/1/2), ResetSelection, assign infoText. / 绑定按钮和文本引用。<br><strong>Independent challenge / 独立挑战:</strong> Mood Selector with Happy, Calm, Focused: change background and message, Reset. Write three acceptance criteria and two English rationale sentences. Save requirements, wireframe and prototype. / 三情绪选择、背景文字反馈、重置，保存需求草图原型。</p>
+<hr>
+<h2 id="section-5" class="session">Session C — 20:00–21:00 | Visual Ergonomics</h2>
+<p><strong>Timeline / 学习步骤:</strong> 20:00–20:10 sensation/perception；20:10–20:20 color；20:20–20:30 shape/pattern；20:30–20:40 contrast；20:40–20:50 case writing；20:50–21:00 quiz.</p>
+<p>Historical readings (prior audit, not re-opened for this archive): Sensation or Perception copia.pdf pp.24–37; Visual Modalities.pdf pp.22–39. / 历史讲义感觉受体、视觉与颜色。<br>Sensation detects physical stimuli and converts them into neural signals; perception organizes and interprets those signals using context and experience. / 感觉检测刺激并转化神经信号；感知组织解释信号。</p>
+<figure class="diagram"><figcaption>Concept diagram / 概念示意图</figcaption><div class="diagram-scroll"><svg viewBox="0 0 680 248" role="img" aria-label="Light / 光 → Photoreceptors / 感受器 → Neural processing / 神经处理 → Perception / 感知"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#648a82"/></marker></defs><path d="M316 49 L340 49" fill="none" stroke="#648a82" stroke-width="1.7" marker-end="url(#arrow)"/><path d="M488 82 V105 H168 V128" fill="none" stroke="#648a82" stroke-width="1.7" marker-end="url(#arrow)"/><path d="M316 161 L340 161" fill="none" stroke="#648a82" stroke-width="1.7" marker-end="url(#arrow)"/><rect x="20" y="16" width="296" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="168" y="53" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Light / 光</text><rect x="340" y="16" width="296" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="488" y="53" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Photoreceptors / 感受器</text><rect x="20" y="128" width="296" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="168" y="165" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Neural processing / 神经处理</text><rect x="340" y="128" width="296" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="488" y="165" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Perception / 感知</text></svg></div><div class="edge-list">Light / 光 → Photoreceptors / 感受器<br>Photoreceptors / 感受器 → Neural processing / 神经处理<br>Neural processing / 神经处理 → Perception / 感知</div></figure>
+<p>Rods support dim-light vision; cones support color and fine detail in brighter light. S/M/L cones have overlapping spectral sensitivities; they are not RGB pixels. / 视杆弱光、视锥色觉细节，三类视锥波长敏感范围重叠。<br>RGB is additive: red+green yellow, green+blue cyan, red+blue magenta, all full white. Hue, saturation and lightness describe color in different models. / RGB加色混合。<br>Context affects perceived size (Ebbinghaus illusion). Contrast affects readability; WCAG AA minimum for ordinary text is 4.5:1 and large text 3:1. Ratio = (lighter relative luminance + .05)/(darker + .05). This is only one accessibility criterion. / 情境影响尺寸感知；对比度是可访问性的一项指标。 <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">W3C</a><br><strong>Independent case analysis / 独立案例:</strong> A dashboard uses low-contrast labels and red/green dots only. B uses stronger contrast, text Online/Offline and prominent error background. Write two 50–80-word English paragraphs: risks of color-only status; how contrast, labels, hierarchy help and how to verify with user testing. / 分析颜色依赖与视觉层级，强调实际测试。</p>
+<h2 id="section-6">Daily assessment / 每日测验</h2>
+<p>Answer independently before revealing the answer key below. / 先独立完成再看答案。</p>
+<ol><li>Final index of length 6? / 长度6末索引？<ul><li>A. 5</li><li>B. 6</li><li>C. 7</li></ul></li><li>3 × 5 matrix elements? / 矩阵元素数？<ul><li>A. 8</li><li>B. 15</li><li>C. 35</li></ul></li><li>Dynamic inventory? / 动态背包？<ul><li>A. Fixed array</li><li>B. List</li><li>C. int</li></ul></li><li>Dictionary keys? / 字典键？<ul><li>A. Must be unique / 唯一</li><li>B. Must be numeric / 必须数字</li><li>C. May repeat / 可重复</li></ul></li><li>Display artwork after click? / 点击显示作品？<ul><li>A. Functional</li><li>B. Non-functional</li></ul></li><li>Mouse press callback? / 鼠标回调？<ul><li>A. setup()</li><li>B. mousePressed()</li><li>C. createCanvas()</li></ul></li><li>Sensation equals perception? / 感觉等同感知？<ul><li>A. True</li><li>B. False</li></ul></li><li>Best status indicator? / 较佳状态表示？<ul><li>A. Color only</li><li>B. Color + text + icon</li><li>C. Low contrast</li></ul></li></ol>
+<h2 id="section-7">End-of-day / 结束验收</h2>
+<p>Save independent code/calculations, English written response, test evidence and error log locally. Mark corresponding tasks manually only after completion. / 保存代码、手算、英文论述、运行证据与错题；完成后手动勾选对应学习任务。</p>
+<p>Review D−1 and D−3 when within study cycle; D−7 starts D08. Recall without notes, retest incorrect questions, target 14/20; do not infer mastery from reading. / 周期内回忆前1/3天，D08起前7天；闭卷重做，未达标补弱。</p>
+<p>Error log / 错题模板: Question → My answer → Root cause → Correction → Retest. / 原题→我的答案→原因→修正→重测。</p>
+<h2 id="section-8">References and limitations / 资料与限制</h2>
+<p><a href="../../courses/01-fundamentals-of-programming/README.md">Fundamentals of Programming</a> · <a href="../../courses/06-visual-ergonomics/README.md">Visual Ergonomics</a> · <a href="../../courses/07-project-i/README.md">Project I</a>. Original course PDFs and private messages are not republished. Code examples are expected to run with the specified environments but not executed in this archival operation; interactive HTML is an original portable reconstruction, not an actual runtime. Historical task completion is not inferred. / 不公开原始讲义及私人消息；代码未实际运行；互动网页为移植版模拟器；不推断学习完成状态。</p>
+<hr>
+<h2 id="interactive-lab">Interactive lab & quiz / 互动实验与测验</h2><p>Original portable simulation; not the actual programming runtime. / 原创便携模拟，并非实际编程运行环境。</p><details class="lab-details" open><summary>Open interactive lab / 展开互动实验</summary><div class="lab-section"><div class="lab-header"><p>Works locally · no account / 本地运行，无需账户</p><a class="btn" href="../D03/interactive.html" target="_blank" rel="noopener">Open standalone lab / 独立实验 ↗</a></div><iframe sandbox="allow-scripts" loading="lazy" class="lab-frame" title="D03 interactive lab / 互动实验" src="../D03/interactive.html"></iframe></div></details>
+<h2 id="answer-key">Answer key / 答案与评分</h2>
+<details>
+<summary>Reveal after independent work / 独立完成后展开答案</summary>
+<p>Open only after independent work. / 独立作答后查看。</p>
+<p>Programming / 编程（20）: Q1 10,index3; Q2 6,2 rows,3 cols; Q3 totals 2,2,10,10; Q4 B,C,D Count3 a[1]=C; Q5 7, TryGetValue(&quot;C&quot;,out int value) returns false. Each 4 (result 2, reasoning 2). Shop with 40: Potion bought, Sword cannot afford, Shield bought, remaining 0.<br>Project / 项目（20）: use selected=-1; arrays of moods/colors; render neutral background when -1, selected color otherwise; click valid card assigns index; Reset assigns -1. Example modification:</p>
+<div class="codeblock"><div class="codehead">javascript</div><pre><code>let selected=-1, moods=[&quot;Happy&quot;,&quot;Calm&quot;,&quot;Focused&quot;], colors=[&quot;#F4D35E&quot;,&quot;#90C9B6&quot;,&quot;#9CB7E5&quot;];
+function setup(){createCanvas(360,240);textSize(16);}
+function draw(){background(selected===-1?&quot;#EEEEEE&quot;:colors[selected]);fill(30);text(selected===-1?&quot;Choose a mood&quot;:moods[selected],20,40);for(let i=0;i&lt;3;i++){fill(255);rect(15+i*115,80,105,50);fill(30);text(moods[i],25+i*115,110);}fill(255);rect(15,180,100,40);fill(30);text(&quot;Reset&quot;,40,205);}
+function mousePressed(){if(mouseY&gt;=80&amp;&amp;mouseY&lt;130)for(let i=0;i&lt;3;i++){let x=15+i*115;if(mouseX&gt;=x&amp;&amp;mouseX&lt;x+105){selected=i;return;}}if(mouseX&gt;=15&amp;&amp;mouseX&lt;115&amp;&amp;mouseY&gt;=180&amp;&amp;mouseY&lt;220)selected=-1;}</code></pre></div>
+<p>Requirements, flow, events, working prototype, testing/rationale each 4. / 五项各4。<br>Visual / 视觉（20）: Color-only indicators assume reliable color discrimination; color vision differences and poor lighting may cause errors. Combine text, icons and color. Hierarchy directs attention and labels reduce ambiguity; test actual detection speed and errors. / 颜色依赖可能造成误判；结合文字图标，测试识别速度。Concept 6, analysis 6, improvements 4, critical reasoning 2, English 2.</p>
+<h2 id="section-9">Objective quiz / 客观题</h2>
+<ol><li>A — 5. Indices start at zero. / 从0开始。</li><li>B — 15. Rows times columns. / 行乘列。</li><li>B — List. List can resize. / 列表可变。</li><li>A — Must be unique / 唯一. Keys must be unique; values can repeat. / 键唯一，值可重复。</li><li>A — Functional. Specific behavior. / 具体行为。</li><li>B — mousePressed(). Event callback. / 事件回调。</li><li>B — False. Detection differs from interpretation. / 检测不同于解释。</li><li>B — Color + text + icon. Multiple cues reduce reliance on color. / 多线索降低颜色依赖。</li></ol>
+<p>Score proportionally to 20 points (D05–D07 objective section 16 points, written response 4). / 按正确率换算20分（D05–D07客观16，开放4）。</p>
+</details>
+<p><a href="../D03/README.md">Optional individual files / 分项文件</a> · <a href="../D03/interactive.html">Interactive browser lab / 浏览器互动实验</a></p></article><p class="back-home"><a href="../../../../index.html">← All study days / 全部日期</a></p></main></body></html>

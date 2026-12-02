@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D06 · Inheritance &amp; polymorphism · Particle prototype · Gestalt</title><link rel="stylesheet" href="../assets/study.css"><script defer src="../assets/lesson.js"></script></head><body class="lesson-page"><main class="lesson-wrap"><div class="back-home"><a href="../../../../index.html">← Study Studio / 返回学习主页</a></div><header class="lesson-hero"><div class="eyebrow">Semester 01 · Day 6 / 30</div><h1>Inheritance &amp; polymorphism · Particle prototype · Gestalt</h1><div class="meta"><span>2026-12-01 · Lisbon</span><span>4.5 h / 小时</span><span>Target 14/20 / 目标</span><span>Adapted / 改编</span></div><p>Complete daily materials in one page · 中文与 English · 学习、练习、复习与自测</p></header><nav class="toc" aria-label="Lesson sections / 课程导航"><a href="#section-1">Session A / 时段 A</a><a href="#section-2">Session B / 时段 B</a><a href="#section-3">Session C / 时段 C</a><a href="#section-4">Daily assessment / 每日测验</a><a href="#section-5">End-of-day / 结束验收</a><a href="#section-6">References and limitations / 资料与限制</a><a href="#interactive-lab">Lab / 互动</a><a href="#answer-key">Answers / 答案</a></nav><article class="content"><p>Adapted from delivered D06 / 已发送教程仓库改编版。</p>
+<p>Lisbon local time · 4.5 hours · Target 14/20 / 里斯本时间，目标14/20。</p>
+<p><a href="../README.md">Daily index / 日索引</a> · <a href="../../study-plan.md">Study plan / 原计划</a> · <a href="../../assessment.md">Assessment / 考纲</a> · <a href="#answer-key">Answers / 答案</a> · <a href="../D06/interactive.html">Interactive lab / 互动实验</a> (download and open locally / 下载后本地打开；GitHub Markdown 不执行 JavaScript)。</p>
+<h2 id="section-1" class="session">Session A — 09:00–11:00 | Fundamentals of Programming</h2>
+<p><strong>Timeline / 学习步骤:</strong> 09:00–09:10 recall；09:10–09:25 inheritance；09:25–09:40 base；09:40–09:55 polymorphism；09:55–10:00 break；10:00–10:15 example；10:15–10:30 lab；10:30–10:45 practice；10:45–10:55 pillars；10:55–11:00 review.</p>
+<p>Inheritance extends an existing type and should express an is-a relationship, not arbitrary code reuse. Constructors are not inherited; base(name) calls base constructor. Polymorphism executes an overridden virtual method based on runtime type. Overloading is different: different signatures. / 继承是 is-a 关系；base调用父构造；多态根据运行时类型分派；重载是不同签名。</p>
+<figure class="diagram"><figcaption>Concept diagram / 概念示意图</figcaption><div class="diagram-scroll"><svg viewBox="0 0 680 136" role="img" aria-label="Character / 父类
+Attack() → Warrior / 战士
+Attack() → Mage / 法师
+Attack()"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#648a82"/></marker></defs><path d="M209.33333333333334 49 L233.33333333333334 49" fill="none" stroke="#648a82" stroke-width="1.7" marker-end="url(#arrow)"/><path d="M209.33333333333334 49 L446.6666666666667 49" fill="none" stroke="#648a82" stroke-width="1.7" marker-end="url(#arrow)"/><rect x="20" y="16" width="189.33333333333334" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="114.66666666666667" y="44.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Character / 父类</text><text x="114.66666666666667" y="61.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Attack()</text><rect x="233.33333333333334" y="16" width="189.33333333333334" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="328" y="44.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Warrior / 战士</text><text x="328" y="61.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Attack()</text><rect x="446.6666666666667" y="16" width="189.33333333333334" height="66" rx="9" fill="#e1f1e7" stroke="#79a395"/><text x="541.3333333333334" y="44.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Mage / 法师</text><text x="541.3333333333334" y="61.5" text-anchor="middle" fill="#173f35" font-family="system-ui,sans-serif" font-size="12">Attack()</text></svg></div><div class="edge-list">Character / 父类 → Warrior / 战士 · 继承 / inheritance<br>Character / 父类 → Mage / 法师 · 继承 / inheritance</div></figure>
+<div class="codeblock"><div class="codehead">csharp</div><pre><code>using System;
+class Character{
+ public string Name{get;}
+ public Character(string name){Name=name;}
+ public virtual void Attack(){Console.WriteLine(Name+&quot;: Basic attack&quot;);}
+}
+class Warrior:Character{
+ public Warrior(string name):base(name){}
+ public override void Attack(){Console.WriteLine(Name+&quot;: Sword attack&quot;);}
+}
+class Mage:Character{
+ public Mage(string name):base(name){}
+ public override void Attack(){Console.WriteLine(Name+&quot;: Magic attack&quot;);}
+}
+class Program{
+ static void Main(){
+ Character[] team={new Warrior(&quot;Alex&quot;),new Mage(&quot;Luna&quot;),new Character(&quot;NPC&quot;)};
+ foreach(Character c in team)c.Attack();
+ }
+}</code></pre></div>
+<p>Output Alex: Sword attack; Luna: Magic attack; NPC: Basic attack. / 同一调用不同实现。<br>Encapsulation protects state; abstraction exposes necessary interface; inheritance extends a type; polymorphism supports varying implementation. / 四大概念。<br><strong>Independent / 独立:</strong> Shape virtual double Area(); Circle(radius) and Rectangle(w,h) override; Shape[] and foreach, test Circle(3), Rectangle(4,5). / 圆矩形面积多态。</p>
+<hr>
+<h2 id="section-2" class="session">Session B — 14:00–15:30 | Project I</h2>
+<p><strong>Timeline / 学习步骤:</strong> 14:00–14:10 brief；14:10–14:20 written；14:20–14:30 setup；14:30–14:45 class；14:45–15:00 animation/events；15:00–15:05 break；15:05–15:15 extension；15:15–15:25 test；15:25–15:30 save.</p>
+<p>Original brief: Interactive Particle Playground. Mouse click emits particles with position, velocity, lifetime; move, fade, reset with R. First20min written, remaining70min practical including break. / 粒子游乐场，先20分钟书面后70分钟实操。<br>Input→State→Update→Output. Event triggers creation; draw loop updates and renders; expire removes objects. / 输入状态更新输出；事件触发，循环更新与渲染。<br>Write 60–100 English words with pseudocode explaining class, state and events before opening scaffold. / 先写伪代码和英文说明。</p>
+<div class="codeblock"><div class="codehead">javascript</div><pre><code>let particles=[];
+class Particle{
+ constructor(x,y){this.x=x;this.y=y;this.vx=random(-3,3);this.vy=random(-3,3);this.life=100;}
+ update(){this.x+=this.vx;this.y+=this.vy;this.life-=1;}
+ display(){noStroke();fill(70,180,255,this.life*2.55);circle(this.x,this.y,10);}
+}
+function setup(){createCanvas(600,400);}
+function draw(){background(15,23,42);for(let p of particles){p.update();p.display();}particles=particles.filter(p=&gt;p.life&gt;0);fill(255);text(&quot;Particles: &quot;+particles.length,15,25);}
+function mousePressed(){for(let i=0;i&lt;15;i++)particles.push(new Particle(mouseX,mouseY));}
+function keyPressed(){if(key===&#39;r&#39;||key===&#39;R&#39;)particles=[];}</code></pre></div>
+<p>Run in p5.js Web Editor. Each click creates 15; particles move/fade, R clears. Unity equivalent: Start/Update, Instantiate(prefab), SpriteRenderer, Destroy; life decreases by Time.deltaTime in seconds. / Unity对应生命周期。</p>
+<div class="codeblock"><div class="codehead">csharp</div><pre><code>using UnityEngine;
+public class Particle : MonoBehaviour{
+ public Vector2 velocity;public float life=2f;
+ SpriteRenderer sprite;
+ void Start(){sprite=GetComponent&lt;SpriteRenderer&gt;();}
+ void Update(){transform.position+=(Vector3)velocity*Time.deltaTime;life-=Time.deltaTime;Color c=sprite.color;c.a=Mathf.Clamp01(life/2f);sprite.color=c;if(life&lt;=0)Destroy(gameObject);}
+}</code></pre></div>
+<p>Requires prefab and separate emitter. / 需要预制件和发射器，非完整场景。<br><strong>Independent / 独立:</strong> add downward gravity, random color per particle, active particle cap300. Test one click, repeated clicks, expiration, reset, trajectory; save sketch/design/test log/screenshot. / 扩展并实际测试。</p>
+<hr>
+<h2 id="section-3" class="session">Session C — 20:00–21:00 | Visual Ergonomics</h2>
+<p><strong>Timeline / 学习步骤:</strong> 20:00–20:10 proximity；20:10–20:20 similarity/closure；20:20–20:30 continuity/lab；20:30–20:40 UI analysis；20:40–20:50 quiz；20:50–21:00 review.</p>
+<p>Gestalt describes organization of stimuli into meaningful wholes. Proximity: nearby items group. Similarity: shared appearance groups. Closure: incomplete contours can be perceived as whole. Continuity: smooth aligned paths tend to be followed. / 格式塔把刺激组织成整体，接近、相似、闭合、连续。<br>Examples: label near field, consistent button style, incomplete icon outline, connected timeline. Cues can conflict; color alone is not sufficient for important states. / 表单标签、按钮样式、图标轮廓、时间线；线索可能冲突。<br>Historical reading from prior audit: Visual perception2.pdf pp.2–11 (seven Gestalt laws; original not re-opened during archival). / 历史讲义七项原则。<br><strong>Independent / 独立:</strong> draw original examples for all four principles with one English definition and interface use each. Explain what happens if similar-looking buttons belong to different spatial groups. / 画四例并解释冲突。</p>
+<h2 id="section-4">Daily assessment / 每日测验</h2>
+<p>Answer independently before revealing the answer key below. / 先独立完成再看答案。</p>
+<ol><li>Inheritance relationship? / 继承关系？<ul><li>A. Car is Engine</li><li>B. Warrior is Character</li><li>C. Website is Button</li></ul></li><li>Allows overriding? / 允许重写？<ul><li>A. private</li><li>B. static</li><li>C. virtual</li></ul></li><li>Character c = new Mage(...); c.Attack()?<ul><li>A. Character</li><li>B. Mage</li><li>C. Both</li></ul></li><li>base(name) does? / 作用？<ul><li>A. Calls base constructor</li><li>B. Deletes class</li><li>C. Creates unrelated object</li></ul></li><li>Click creates particles? / 点击生成？<ul><li>A. Event-driven</li><li>B. Inheritance</li><li>C. Closure</li></ul></li><li>Nearby label and input? / 标签靠近输入框？<ul><li>A. Closure</li><li>B. Proximity</li><li>C. Continuity</li></ul></li><li>Incomplete circle perceived whole? / 不完整圆？<ul><li>A. Similarity</li><li>B. Proximity</li><li>C. Closure</li></ul></li><li>Lifetime100 after65 updates? / 剩余寿命？<ul><li>A. 35</li><li>B. 65</li><li>C. 165</li></ul></li></ol>
+<h2 id="section-5">End-of-day / 结束验收</h2>
+<p>Save independent code/calculations, English written response, test evidence and error log locally. Mark corresponding tasks manually only after completion. / 保存代码、手算、英文论述、运行证据与错题；完成后手动勾选对应学习任务。</p>
+<p>Review D−1 and D−3 when within study cycle; D−7 starts D08. Recall without notes, retest incorrect questions, target 14/20; do not infer mastery from reading. / 周期内回忆前1/3天，D08起前7天；闭卷重做，未达标补弱。</p>
+<p>Error log / 错题模板: Question → My answer → Root cause → Correction → Retest. / 原题→我的答案→原因→修正→重测。</p>
+<h2 id="section-6">References and limitations / 资料与限制</h2>
+<p><a href="../../courses/01-fundamentals-of-programming/README.md">Fundamentals of Programming</a> · <a href="../../courses/06-visual-ergonomics/README.md">Visual Ergonomics</a> · <a href="../../courses/07-project-i/README.md">Project I</a>. Original course PDFs and private messages are not republished. Code examples are expected to run with the specified environments but not executed in this archival operation; interactive HTML is an original portable reconstruction, not an actual runtime. Historical task completion is not inferred. / 不公开原始讲义及私人消息；代码未实际运行；互动网页为移植版模拟器；不推断学习完成状态。</p>
+<hr>
+<h2 id="interactive-lab">Interactive lab & quiz / 互动实验与测验</h2><p>Original portable simulation; not the actual programming runtime. / 原创便携模拟，并非实际编程运行环境。</p><details class="lab-details" open><summary>Open interactive lab / 展开互动实验</summary><div class="lab-section"><div class="lab-header"><p>Works locally · no account / 本地运行，无需账户</p><a class="btn" href="../D06/interactive.html" target="_blank" rel="noopener">Open standalone lab / 独立实验 ↗</a></div><iframe sandbox="allow-scripts" loading="lazy" class="lab-frame" title="D06 interactive lab / 互动实验" src="../D06/interactive.html"></iframe></div></details>
+<h2 id="answer-key">Answer key / 答案与评分</h2>
+<details>
+<summary>Reveal after independent work / 独立完成后展开答案</summary>
+<p>Open only after independent work. / 独立作答后查看。</p>
+<p>A（20）:</p>
+<div class="codeblock"><div class="codehead">csharp</div><pre><code>using System;
+class Shape{public virtual double Area()=&gt;0;}
+class Circle:Shape{double radius;public Circle(double r){radius=r;}public override double Area()=&gt;Math.PI*radius*radius;}
+class Rectangle:Shape{double width,height;public Rectangle(double w,double h){width=w;height=h;}public override double Area()=&gt;width*height;}
+class Program{static void Main(){Shape[] shapes={new Circle(3),new Rectangle(4,5)};foreach(Shape s in shapes)Console.WriteLine(s.Area().ToString(&quot;F2&quot;));}}</code></pre></div>
+<p>28.27,20.00. Base, derived, constructors, calculation, loop 4 each. / 五项各4。<br>B（20）: Add random RGB fields in constructor, <code>this.vy += 0.05;</code> before Y update, fill(this.r,this.g,this.b,this.life*2.55), break when particles.length&gt;=300 in emitter. State is independent per particle; mouse event creates, frame updates, rendering fades, filter removes. / 重力颜色上限；对象独立状态与事件。Written4 OOP4 input3 animation3 extension4 evidence2.<br>C（20）: Proximity labels near fields; similarity consistent controls; closure incomplete outline; continuity timeline. Conflicting similarity/proximity may imply wrong function association; improve spacing, labels, separators. / 视觉线索冲突可导致功能误判。Four examples 4 each; conflict analysis4.</p>
+<h2 id="section-7">Objective quiz / 客观题</h2>
+<ol><li>B — Warrior is Character. Is-a. / 是一种。</li><li>C — virtual. virtual allows overriding. / virtual 允许重写。</li><li>B — Mage. Actual runtime type. / 运行时类型。</li><li>A — Calls base constructor. Passes constructor argument. / 调用父构造。</li><li>A — Event-driven. Event triggers behavior. / 事件触发。</li><li>B — Proximity. Spatial grouping. / 空间分组。</li><li>C — Closure. Perceptual completion. / 闭合。</li><li>A — 35. 100−65=35.</li></ol>
+<p>Score proportionally to 20 points (D05–D07 objective section 16 points, written response 4). / 按正确率换算20分（D05–D07客观16，开放4）。</p>
+</details>
+<p><a href="../D06/README.md">Optional individual files / 分项文件</a> · <a href="../D06/interactive.html">Interactive browser lab / 浏览器互动实验</a></p></article><p class="back-home"><a href="../../../../index.html">← All study days / 全部日期</a></p></main></body></html>

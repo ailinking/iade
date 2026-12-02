@@ -22,3 +22,7 @@ Use the semester index and schedule. Read notes, solve exercises without looking
 Each semester has an index, assessment facts, study plan and stable course directories. Each course contains README.md (syllabus and notes), practice.md (questions), solutions.md (worked answers). Code and mock exams are optional supplementary files. New semesters follow the same structure. Never overwrite a previous semester to add a new one.
 
 Public repository: do not commit private correspondence, personal records, restricted course documents or actual exam submissions. Generated examples are practice, not official exam questions.
+
+## Study Studio — HTML learning portal
+
+Open **[index.html](index.html)** in a local browser after cloning or downloading the entire repository. The portal provides a 30-day navigation, combined bilingual HTML lessons, embedded interactive labs, collapsible answers and local completion tracking. No build or server required. GitHub's file viewer shows source rather than running the site. [Content contract](semesters/01/daily-study/web/CONTENT-CONTRACT.md).

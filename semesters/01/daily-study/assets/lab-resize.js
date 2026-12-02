@@ -1,0 +1,1 @@
+"use strict";(()=>{if(parent===window)return;const notify=()=>{const h=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);parent.postMessage({type:"iade-lab-height",height:h},"*")};window.addEventListener("load",notify);if("ResizeObserver"in window)new ResizeObserver(notify).observe(document.body);window.addEventListener("resize",notify);notify()})();
