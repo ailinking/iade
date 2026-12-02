@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D03 Interactive study / 互动学习</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#17283b;background:#f8fafc}section,fieldset{background:white;border:1px solid #cbd5e1;border-radius:10px;padding:1rem;margin:1rem 0}button,input{font:inherit}button{padding:.45rem .8rem;cursor:pointer;margin:.25rem}label{display:block;margin:.4rem 0}svg{width:100%;height:auto}output{font-weight:bold}.ok{color:#17643e}.bad{color:#a42626}pre{white-space:pre-wrap}h1{line-height:1.2}</style>
+<h1>D03 · Interactive study / 互动学习</h1><p>Original educational simulation, not a C#/Unity/p5.js runtime. No network or personal data storage. / 原创教学模拟，非实际运行环境，无联网或个人数据存储。</p>
+<section><h2>Array and selection / 数组与选择</h2><div id="lab"></div><svg id="viz" viewBox="0 0 320 150" role="img" aria-label="Interactive diagram / 互动示意图"></svg><p><output id="result"></output></p><button id="reset">Reset / 重置</button></section>
+<section><h2>Quiz / 测验</h2><form id="quiz"></form><p id="score" aria-live="polite"></p><button id="grade">Submit & grade / 提交评分</button><button id="retry">Retry / 重试</button><p>Open responses and independent exercises: use answers.md and the rubric; no automatic grading of essays. / 开放题与独立练习按答案及评分标准人工批改。</p></section>
+<script>
+"use strict";
+const qs=[["Final index of length 6? / 长度6末索引？",["5","6","7"],0,"Indices start at zero. / 从0开始。"],["3 × 5 matrix elements? / 矩阵元素数？",["8","15","35"],1,"Rows times columns. / 行乘列。"],["Dynamic inventory? / 动态背包？",["Fixed array","List","int"],1,"List can resize. / 列表可变。"],["Dictionary keys? / 字典键？",["Must be unique / 唯一","Must be numeric / 必须数字","May repeat / 可重复"],0,"Keys must be unique; values can repeat. / 键唯一，值可重复。"],["Display artwork after click? / 点击显示作品？",["Functional","Non-functional"],0,"Specific behavior. / 具体行为。"],["Mouse press callback? / 鼠标回调？",["setup()","mousePressed()","createCanvas()"],1,"Event callback. / 事件回调。"],["Sensation equals perception? / 感觉等同感知？",["True","False"],1,"Detection differs from interpretation. / 检测不同于解释。"],["Best status indicator? / 较佳状态表示？",["Color only","Color + text + icon","Low contrast"],1,"Multiple cues reduce reliance on color. / 多线索降低颜色依赖。"]], kind="array", day="D03";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function renderQuiz(){ $("quiz").innerHTML=qs.map((q,i)=>'<fieldset><legend>'+esc((i+1)+'. '+q[0])+'</legend>'+q[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'<p id="f'+i+'"></p></fieldset>').join('');$("score").textContent="";}
+$("grade").onclick=()=>{let n=0;qs.forEach((q,i)=>{const a=$("quiz").querySelector('input[name="q'+i+'"]:checked'),ok=a!==null&&Number(a.value)===q[2];n+=ok?1:0;const f=$("f"+i);f.className=ok?"ok":"bad";f.textContent=(ok?"Correct / 正确: ":"Incorrect or unanswered / 错误或未答: ")+q[1][q[2]]+" — "+q[3];});const max=day==="D07"?16:(day==="D05"||day==="D06"?16:20);$("score").textContent=n+"/"+qs.length+" correct / 正确；"+(n/qs.length*max).toFixed(2)+"/"+max+" objective points / 客观题分数";};
+$("retry").onclick=renderQuiz;renderQuiz();
+let step=0, energy=[80,50], selected=0, data=[12,15,8,17,14], index=2, last=day==="D07"?22:140, interest=50, life=5;
+const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+c+'"/>';
+const txt=(x,y,s)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="#17283b">'+esc(s)+'</text>';
+function render(){
+ let svg="",result="";
+ if(kind==="stats"){let v=day==="D07"?[10,12,12,14,last]:[80,90,100,110,last];let avg=v.reduce((a,b)=>a+b,0)/v.length, med=v.slice().sort((a,b)=>a-b)[2], ss=v.reduce((s,x)=>s+(x-avg)**2,0);let scale=115/(day==="D07"?100:1000);v.forEach((x,i)=>{svg+=rect(20+i*60,125-x*scale,35,x*scale,i===4?"#d97706":"#5279b8")+txt(37+i*60,Math.max(10,120-x*scale),x)+txt(37+i*60,142,"X"+(i+1));});svg+='<line x1="10" x2="310" y1="'+(125-avg*scale)+'" y2="'+(125-avg*scale)+'" stroke="#dc2626" stroke-dasharray="4 3"/>';result="Mean / 均值 "+avg.toFixed(2)+" · Median / 中位数 "+med+" · Population variance / 总体方差 "+(ss/5).toFixed(2)+" · SD / 标准差 "+Math.sqrt(ss/5).toFixed(2);}
+ if(kind==="trace"){let v=[1,2,3,4,5];v.forEach((x,i)=>svg+=rect(10+i*62,35,54,50,i<step?"#7ec8a8":"#cbd5e1")+txt(37+i*62,65,x)+txt(37+i*62,103,"["+i+"]"));result="Processed / 已处理 "+step+"/5; sum / 累加 "+v.slice(0,step).reduce((a,b)=>a+b,0);}
+ if(kind==="array"){data.forEach((x,i)=>svg+=rect(10+i*62,35,54,50,i===index?"#79b3eb":"#cbd5e1")+txt(37+i*62,65,x)+txt(37+i*62,103,"["+i+"]"));result="scores["+index+"] = "+data[index]+"; Length / 长度 = "+data.length;}
+ if(kind==="robot"){energy.forEach((e,i)=>svg+=rect(20+i*160,40,120,35,"#cbd5e1")+rect(20+i*160,40,120*e/100,35,i===0?"#5279b8":"#42998e")+txt(80+i*160,30,i===0?"Alpha":"Beta")+txt(80+i*160,95,e+"/100"));result="Selected / 选择 "+(selected?"Beta":"Alpha")+"; energy / 能量 "+energy[selected];}
+ if(kind==="particle"){svg='<line x1="20" x2="300" y1="80" y2="80" stroke="#cbd5e1"/>';if(life>0)svg+='<circle cx="'+(25+(5-life)*65)+'" cy="80" r="13" fill="#5279b8" opacity="'+life/5+'"/>';result="Remaining life / 剩余寿命 "+life+"; "+(life>0?"active / 活跃":"removed / 移除");}
+ if(kind==="feedback"){svg+=rect(20,55,280,35,"#d97706")+rect(20,55,280*interest/100,35,"#5279b8")+txt(160,35,"Technology / 科技 "+interest+"%")+txt(160,115,"Other / 其他 "+(100-interest)+"%");result="Simplified feedback model / 简化反馈模型";}
+ $("viz").innerHTML=svg;$("result").textContent=result;
+}
+function reset(){step=0;energy=[80,50];selected=0;data=[12,15,8,17,14];index=2;last=day==="D07"?22:140;interest=50;life=5;setup();}
+function btn(t,fn){let b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>{fn();render();};$("lab").appendChild(b);}
+function range(t,min,max,value,fn){let l=document.createElement("label");l.textContent=t+" ";let x=document.createElement("input");x.type="range";x.min=min;x.max=max;x.value=value;x.oninput=()=>{fn(Number(x.value));render();};l.appendChild(x);$("lab").appendChild(l);}
+function setup(){ $("lab").innerHTML="";
+ if(kind==="stats")range("Last observation / 最后观测",day==="D07"?14:120,day==="D07"?100:1000,last,n=>last=n);
+ if(kind==="trace"){btn("Step / 单步",()=>step=Math.min(5,step+1));btn("Run / 执行",()=>step=5);}
+ if(kind==="array"){range("Index / 索引",0,4,index,n=>index=n);btn("Assign 10 / 赋值10",()=>data[index]=10);}
+ if(kind==="robot"){btn("Alpha",()=>selected=0);btn("Beta",()=>selected=1);btn("Move −10 / 移动",()=>{if(energy[selected]>=10)energy[selected]-=10;});btn("Recharge +20 / 充电",()=>energy[selected]=Math.min(100,energy[selected]+20));}
+ if(kind==="particle"){btn("Create / 创建",()=>life=5);btn("Update / 更新",()=>life=Math.max(0,life-1));}
+ if(kind==="feedback"){btn("Click technology / 点击科技",()=>interest=Math.min(95,interest+10));btn("Click other / 点击其他",()=>interest=Math.max(5,interest-10));}
+ render();}
+$("reset").onclick=reset;setup();
+</script></html>

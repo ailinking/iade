@@ -1,6 +1,6 @@
 # Semester 1 — Year 1 · 30 ECTS
 
-[Degree index](../../README.md) · [Assessment and sources](assessment.md) · [30-day study plan](study-plan.md) · [Mock exams](mock-exams/README.md) · [Progress log](progress.md)
+[Degree index](../../README.md) · [Assessment and sources](assessment.md) · [30-day study plan](study-plan.md) · [Daily bilingual lessons / 每日双语教程](daily-study/README.md) · [Mock exams](mock-exams/README.md) · [Progress log](progress.md)
 
 | Course (coordinator naming) | ECTS | Materials |
 |---|---:|---|
