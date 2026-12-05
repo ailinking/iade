@@ -16,6 +16,7 @@
 | [D05 HTML](web/D05.html) · [MD](D05.md) | 2026-11-30 | C# OOP · Unity Graphics & Input · Digital Aesthetics | 4.5 | Adapted / 改编 | [Files](D05/README.md) · [Lab](D05/interactive.html) |
 | [D06 HTML](web/D06.html) · [MD](D06.md) | 2026-12-01 | Inheritance & polymorphism · Particle prototype · Gestalt | 4.5 | Adapted / 改编 | [Files](D06/README.md) · [Lab](D06/interactive.html) |
 | [D07 HTML](web/D07.html) · [MD](D07.md) | 2026-12-02 | Week 01 review · C# and Statistics · Project I checkpoint | 2.5 | Adapted / 改编 | [Files](D07/README.md) · [Lab](D07/interactive.html) |
+| [D10 MD](D10.md) · [HTML](web/D10.html) | 2026-12-05 | Probability · Transformations · Usability | 4.5 | Adapted / 改编 | [Files](D10/README.md) · [Lab](D10/interactive.html) |
 
 D01–D02 original full messages were unavailable: reconstructed from retrieved teaching records and repository schedule; not verbatim. D03–D07 adapted from delivered lessons, not exact chat exports. Portable HTML labs reproduce selected interactions, not every original widget. No actual user grades, private task links or original copyrighted PDFs are included. / 前两天根据教学记录及原计划重建，后五天根据已发送教程改编；网页移植部分互动而非全部；不包含私人成绩、任务链接或原始版权讲义。
 

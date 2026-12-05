@@ -48,5 +48,12 @@ window.IADE_DAYS = [
     "title": "Week 01 review · C# and Statistics · Project I checkpoint",
     "minutes": 150,
     "archive": "Adapted / 改编"
+  },
+  {
+    "day": "D10",
+    "date": "2026-12-05",
+    "title": "Probability, Transformations & Usability",
+    "minutes": 270,
+    "archive": "Adapted / 改编"
   }
 ];
