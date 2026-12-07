@@ -55,5 +55,12 @@ window.IADE_DAYS = [
     "title": "Probability, Transformations & Usability",
     "minutes": 270,
     "archive": "Adapted / 改编"
+  },
+  {
+    "day": "D12",
+    "date": "2026-12-07",
+    "title": "Creative Programming: OOP, events & animation · Digital Aesthetics: art movements",
+    "minutes": 270,
+    "archive": "Daily lesson / 当日教程"
   }
 ];
