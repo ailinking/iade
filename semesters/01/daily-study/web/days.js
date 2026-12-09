@@ -62,5 +62,12 @@ window.IADE_DAYS = [
     "title": "Creative Programming: OOP, events & animation · Digital Aesthetics: art movements",
     "minutes": 270,
     "archive": "Daily lesson / 当日教程"
+  },
+  {
+    "day": "D14",
+    "date": "2026-12-09",
+    "title": "Week 02 assessment · Statistics, p5.js & Project I",
+    "minutes": 150,
+    "archive": "Adapted / 改编"
   }
 ];

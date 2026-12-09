@@ -18,6 +18,7 @@
 | [D07 HTML](web/D07.html) · [MD](D07.md) | 2026-12-02 | Week 01 review · C# and Statistics · Project I checkpoint | 2.5 | Adapted / 改编 | [Files](D07/README.md) · [Lab](D07/interactive.html) |
 | [D10 MD](D10.md) · [HTML](web/D10.html) | 2026-12-05 | Probability · Transformations · Usability | 4.5 | Adapted / 改编 | [Files](D10/README.md) · [Lab](D10/interactive.html) |
 | [D12 MD](D12.md) · [HTML](web/D12.html) | 2026-12-07 | OOP · events · animation · digital art | 4.5 | Daily lesson / 当日教程 | [Files](D12/README.md) · [Lab](D12/interactive.html) |
+| [D14 MD](D14.md) · [HTML](web/D14.html) | 2026-12-09 | Week 02 assessment · Statistics · p5.js · Project I | 2.5 | Adapted / 改编 | [Files](D14/README.md) · [Lab](D14/interactive.html) |
 
 D01–D02 original full messages were unavailable: reconstructed from retrieved teaching records and repository schedule; not verbatim. D03–D07 adapted from delivered lessons, not exact chat exports. Portable HTML labs reproduce selected interactions, not every original widget. No actual user grades, private task links or original copyrighted PDFs are included. / 前两天根据教学记录及原计划重建，后五天根据已发送教程改编；网页移植部分互动而非全部；不包含私人成绩、任务链接或原始版权讲义。
 
