@@ -12,8 +12,10 @@
 | [Visual Ergonomics](courses/06-visual-ergonomics/README.md) | 2.5 | [Practice](courses/06-visual-ergonomics/practice.md) · [Solutions](courses/06-visual-ergonomics/solutions.md) |
 | [Project I](courses/07-project-i/README.md) | 10 | [Practice](courses/07-project-i/practice.md) · [Solutions](courses/07-project-i/solutions.md) |
 
+**Creative Programming reset:** start from Class 00 of the current Unity syllabus; old materials are withdrawn.
+
 ## Study method
 
 Morning: understand concepts and work through examples. Afternoon: solve practical problems or build a small project. Evening: recall without notes and write answers in English. On weekly review days, measure accuracy and reopen only weak topics.
 
-Target: 70% on independent practice (14/20), not a guaranteed exam result. Prioritize mathematical calculation, C#/Unity, p5.js and Project I's confirmed four-hour written/practical exam. Do not assume the same time split or tools in the actual exam.
+Target: 70% on independent practice (14/20), not a guaranteed exam result. Prioritize mathematical calculation, C#/Unity and Project I's confirmed four-hour written/practical exam. Do not assume the same time split or tools in the actual exam.

@@ -4,7 +4,7 @@
 
 The original TickTick plan is mirrored below without contact details. Follow course notes → practice → solutions. Actual deadlines take precedence.
 
-**Creative Programming revision (2026-12-10):** current instructor-provided Class 00–07 Unity materials supersede the earlier provisional p5.js-focused preparation. Unity 6000.3 LTS; final/recourse assessment is 100% exam. Prepare multiple choice, written explanations of engine concepts, and code analysis/error identification. Exact exam duration, counts and weights are not confirmed. Past sessions remain historical; the revised D16–D30 plan is authoritative. Original course materials are not reproduced here.
+**Creative Programming revision (2026-12-10):** current instructor-provided Class 00–07 Unity materials supersede the earlier provisional p5.js-focused preparation. Unity 6000.3 LTS; final/recourse assessment is 100% exam. Prepare multiple choice, written explanations of engine concepts, and code analysis/error identification. Exact exam duration, counts and weights are not confirmed. All pre-D16 Creative Programming sessions are withdrawn; progress resets to 0/8. The revised D16–D30 plan is authoritative. Original course materials are not reproduced here.
 
 ## Day 01 — 2026-11-26
 
@@ -206,8 +206,7 @@ Course / Unidade curricular: Fundamentals of Data Science
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 
-### 14:00–15:30 [Creative Programming] p5.js 起步
-Course / Unidade curricular: Creative Programming
+
 
 setup/draw、坐标、图形、颜色、循环；从零写一个动态草图。
 完成标准：保存练习/项目证据，记录错题与下一步。
@@ -227,8 +226,7 @@ Course / Unidade curricular: Fundamentals of Data Science
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 
-### 14:00–15:30 [Creative Programming] p5.js 变换
-Course / Unidade curricular: Creative Programming
+
 
 translate、rotate、scale、push/pop；绘制层级图形并解释变换顺序。
 完成标准：保存练习/项目证据，记录错题与下一步。
@@ -268,14 +266,12 @@ Course / Unidade curricular: Cyberculture
 
 ## Day 12 — 2026-12-07
 
-### 09:00–11:00 [Creative Programming] 创意编程：OOP与事件
-Course / Unidade curricular: Creative Programming
+
 
 JS对象、类、继承、多态、事件驱动；独立写动画对象。
 完成标准：保存练习/项目证据，记录错题与下一步。
 
-### 14:00–15:30 [Creative Programming] p5.js 动画与互动
-Course / Unidade curricular: Creative Programming
+
 
 鼠标、键盘、时间变量、多个对象；做可控动画并调试。
 完成标准：保存练习/项目证据，记录错题与下一步。
@@ -295,8 +291,7 @@ Course / Unidade curricular: Fundamentals of Data Science
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 
-### 14:00–15:30 [Creative Programming] 创意编程：3D与媒体
-Course / Unidade curricular: Creative Programming
+
 
 练习3D图形、文字、字体、声音、视频；按课堂工具完成一个例子。
 完成标准：保存练习/项目证据，记录错题与下一步。
@@ -310,12 +305,11 @@ Course / Unidade curricular: Visual Ergonomics
 
 ## Day 14 — 2026-12-09
 
-### 09:00–10:00 [Fundamentals of Data Science + Creative Programming] 周测2：统计与p5.js
-Course / Unidade curricular: Fundamentals of Data Science | Creative Programming
+### 09:00–10:00 [Fundamentals of Data Science] 周测2：统计
 
-闭卷计算、图形变换及代码追踪；记录失分。
-完成标准：保存练习/项目证据，记录错题与下一步。
+Course / Unidade curricular: Fundamentals of Data Science
 
+保留统计测验；旧 Creative Programming 部分撤销，不计入新课程进度。
 
 ### 14:00–15:00 [Project I] 项目检查点2：限时综合题
 Course / Unidade curricular: Project I

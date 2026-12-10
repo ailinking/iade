@@ -21,10 +21,5 @@ Marking hints: sum=12, count=3; mean=4; avoid division by zero; virtual/override
 Marking hints: mean=median=4; squared deviations=20; sample variance=20/3; SD≈2.582; posterior=.16/(.16+.08)=2/3; slope2, intercept1, predicted9; correlation alone not causal; trend/season/residual; train/test separation and appropriate chart.
 
 ## Creative Programming (20)
-1. (4) Explain setup/draw, animation update and event handling.
-2. (4) Sketch nested transforms and explain push/pop.
-3. (4) Implement animated object class with two instances and mouse interaction.
-4. (4) Create reproducible generative artwork and explain seed vs noise.
-5. (4) Explain how to add type, 3D and sound/video or generative text.
 
-Marking hints: 2 points correct concept, 2 practical application per question. Check rendering and interaction, local transform isolation, reproducible variation, appropriate media handling.
+Reset 2026-12-10. Previous mock withdrawn. New original mock to be generated for D20/D24 based only on current Unity Classes 00–07: MCQ, written explanations and code analysis/error identification. Exact exam weights and duration unknown.
