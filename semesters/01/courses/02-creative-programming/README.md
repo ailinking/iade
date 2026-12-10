@@ -7,7 +7,7 @@
 **Reset 2026-12-10: progress 0/8.** All earlier provisional course learning, examples, exercises, scores and mastery assumptions are invalid for this course. Study from Class 00. Other courses are unaffected.
 
 ## Active sources
-Current instructor-provided lecture decks; originals retained privately. Classroom ZIP examples pending verification. Use only these sources to determine exam scope; original supplementary exercises must be labelled.
+Current instructor-provided lecture decks; originals retained privately. Seven instructor example archives received and statically inspected on 2026-12-10; original files retained privately. Use only these sources to determine exam scope; original supplementary exercises must be labelled.
 
 | Class | Deck | Pages | Status |
 |---|---|---:|---|
@@ -19,6 +19,8 @@ Current instructor-provided lecture decks; originals retained privately. Classro
 | 05 | Audio in Unity | 18 | Not started |
 | 06 | Animation in Unity | 25 | Not started |
 | 07 | Unity Builds | 17 | Not started |
+
+[Classroom example learning index](instructor-examples.md)
 
 ## Examination
 Final or recourse exam: 100%; pass 10/20. Multiple-choice, written explanations of Unity Engine, code explanation and potential error identification. Exact exam duration, question count and section weights unknown.

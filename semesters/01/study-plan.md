@@ -337,6 +337,8 @@ Course / Unidade curricular: Creative Programming
 Unity Editor, scenes, components, Transform, Sprite Renderer, Collider2D, Rigidbody2D; lifecycle, functions, scope, input, time, component references, collision and trigger, vectors, Mathf and debugging. Implement a minimal movement/collision example; practice MCQ, written explanation and code analysis.
 完成标准：保存练习/项目证据，记录错题与下一步。
 
+Read the five Class 01 examples before practice: trace player/enemy motion and collision, coin display, timer formatting, restart and scene reload. / 先阅读教授五份脚本，练习状态追踪、生命周期及找错。
+
 ### 20:00–21:00 [Cyberculture] 网络文化：综合案例
 Course / Unidade curricular: Cyberculture
 
@@ -358,6 +360,8 @@ Course / Unidade curricular: Creative Programming
 
 Canvas, EventSystem, render modes, Canvas Scaler, RectTransform, anchors, pivot, TextMeshPro, Image, Button, Slider, sprite import, 9-slicing, layout groups, events and manager scripts. Build a small interactive information panel and practice all three exam formats.
 完成标准：保存练习/项目证据，记录错题与下一步。
+
+Read both tab-controller variants separately and the Class 03 panel controller; inspect the two supplied scenes and button event bindings. / 阅读两个独立版本的标签控制器、面板控制器及场景，练习索引、事件与闲置计时。
 
 ### 20:00–21:00 [Visual Ergonomics] 视觉人因：无障碍
 Course / Unidade curricular: Visual Ergonomics
@@ -391,6 +395,8 @@ Course / Unidade curricular: Creative Programming
 Prefab/instance, overrides, scene references, serializable data, Instantiate/Destroy, data-driven UI, Scroll View; AudioClip/Source/Listener, Play/PlayOneShot, mixer groups, exposed parameters, logarithmic volume mapping. Implement data-driven UI and volume control; practice all three exam formats.
 完成标准：保存练习/项目证据，记录错题与下一步。
 
+Read the data-driven UI scripts, scene/prefab, and volume-slider example; trace creation, events, references and logarithmic volume conversion. / 以课堂范例训练实例化、信息展示与音量换算。
+
 ### 20:00–21:00 [Visual Ergonomics] 视觉人因：多感官设计
 Course / Unidade curricular: Visual Ergonomics
 
@@ -420,6 +426,8 @@ Course / Unidade curricular: Creative Programming
 Coroutine, yield, Lerp, animation curves, Animator, transitions, parameters and keyframes; Build Profiles, Scene List, Player Settings, development builds, packaging and testing. Implement a coroutine and keyframe animation, then build and test. Practice all three exam formats.
 完成标准：保存练习/项目证据，记录错题与下一步。
 
+Read the fade coroutine example and distinguish required fade logic from explicitly optional sine-wave movement; study builds using slides. / 逐步分析淡入淡出协程，排除教授明确说明的非必学正弦波。
+
 ### 20:00–21:00 [Digital Aesthetics + Cyberculture + Visual Ergonomics] 理论交叉复习
 Course / Unidade curricular: Digital Aesthetics | Cyberculture | Visual Ergonomics
 
@@ -434,6 +442,8 @@ Course / Unidade curricular: Creative Programming
 
 60-minute closed-book practice (suggested 20 MCQs, 4 written explanations, 4 code analysis/debugging exercises); 60 minutes to correct and verify in Unity. Self-designed format, not the official exam specification.
 完成标准：保存练习/项目证据，记录错题与下一步。
+
+Use original questions based on the verified example logic, without redistributing teacher code. / 按课堂范例逻辑设计原创题。
 
 ### 14:00–15:30 [Project I] 项目文档与笔试答题
 Course / Unidade curricular: Project I
@@ -607,6 +617,8 @@ Course / Unidade curricular: Creative Programming
 
 依据 D20/D24 错题练习 Unity engine explanations, code tracing, debugging and independent implementation. Verify unclear behaviour in Unity; cover remaining Class 00–07 gaps.
 完成标准：保存练习/项目证据，记录错题与下一步。
+
+Revisit actual errors using the matching instructor examples and verify behaviour independently in Unity. / 对照对应范例重新追踪与验证。
 
 ### 14:00–18:00 [Project I] Project I 四小时完整模拟考试
 Course / Unidade curricular: Project I
