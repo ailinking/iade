@@ -65,11 +65,10 @@ Independent modification 4 marks: life200, rescale opacity to full range. Save s
 
 **Timeline / 学习步骤:** 20:00–20:05 programming/statistics；20:05–20:10 creative/project；20:10–20:15 theory；20:15–20:25 quiz；20:25–20:30 review.
 
-Original schedule labels All 6 courses; Creative Programming included within review without extending time. / 原计划六科标签；复习补入创意编程。
+All six courses other than the reset Creative Programming syllabus. / 仅复习其余六科。
 Recall without notes / 闭卷回忆:
 - Programming: encapsulation, inheritance, polymorphism. / 封装继承多态。
 - Data Science: mean versus median under outliers. / 异常值。
-- Creative Programming: setup versus draw. / 初始化与循环。
 - Project I: input, state, update, output. / 四环节。
 - Visual Ergonomics: proximity/similarity. / 接近相似。
 - Digital Aesthetics: why more than beauty? / 不只视觉美。
@@ -89,11 +88,7 @@ Answer independently before opening answers.md. / 先独立完成再看答案。
    - A. Mean
    - B. Median
    - C. Range
-3. Repeated rendering? / 持续渲染？
-   - A. setup()
-   - B. mousePressed()
-   - C. draw()
-4. Mean of 2,4,6? / 均值？
+3. Mean of 2,4,6? / 均值？
    - A. 2
    - B. 4
    - C. 6
@@ -108,4 +103,4 @@ Error log / 错题模板: Question → My answer → Root cause → Correction �
 
 ## References and limitations / 资料与限制
 
-[Fundamentals of Programming](../../courses/01-fundamentals-of-programming/README.md) · [Creative Programming](../../courses/02-creative-programming/README.md) · [Fundamentals of Data Science](../../courses/03-fundamentals-of-data-science/README.md) · [Digital Aesthetics](../../courses/04-digital-aesthetics/README.md) · [Cyberculture](../../courses/05-cyberculture/README.md) · [Visual Ergonomics](../../courses/06-visual-ergonomics/README.md) · [Project I](../../courses/07-project-i/README.md). Original course PDFs and private messages are not republished. Code examples are expected to run with the specified environments but not executed in this archival operation; interactive HTML is an original portable reconstruction, not an actual runtime. Historical task completion is not inferred. / 不公开原始讲义及私人消息；代码未实际运行；互动网页为移植版模拟器；不推断学习完成状态。
+[Fundamentals of Programming](../../courses/01-fundamentals-of-programming/README.md) · [Fundamentals of Data Science](../../courses/03-fundamentals-of-data-science/README.md) · [Digital Aesthetics](../../courses/04-digital-aesthetics/README.md) · [Cyberculture](../../courses/05-cyberculture/README.md) · [Visual Ergonomics](../../courses/06-visual-ergonomics/README.md) · [Project I](../../courses/07-project-i/README.md). Original course PDFs and private messages are not republished. Code examples are expected to run with the specified environments but not executed in this archival operation; interactive HTML is an original portable reconstruction, not an actual runtime. Historical task completion is not inferred. / 不公开原始讲义及私人消息；代码未实际运行；互动网页为移植版模拟器；不推断学习完成状态。

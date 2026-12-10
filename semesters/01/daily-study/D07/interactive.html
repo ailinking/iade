@@ -6,7 +6,7 @@
 <section><h2>Quiz / 测验</h2><form id="quiz"></form><p id="score" aria-live="polite"></p><button id="grade">Submit & grade / 提交评分</button><button id="retry">Retry / 重试</button><p>Open responses and independent exercises: use answers.md and the rubric; no automatic grading of essays. / 开放题与独立练习按答案及评分标准人工批改。</p></section>
 <script>
 "use strict";
-const qs=[["Override virtual method? / 重写虚方法？",["virtual","override","private"],1,"override supplies implementation. / override 提供实现。"],["Robust to outlier? / 对异常值稳健？",["Mean","Median","Range"],1,"Median depends on rank. / 中位数取决于排序。"],["Repeated rendering? / 持续渲染？",["setup()","mousePressed()","draw()"],2,"draw repeats. / draw 重复。"],["Mean of 2,4,6? / 均值？",["2","4","6"],1,"12/3=4."]], kind="stats", day="D07";
+const qs=[["Override virtual method? / 重写虚方法？",["virtual","override","private"],1,"override supplies implementation. / override 提供实现。"],["Robust to outlier? / 对异常值稳健？",["Mean","Median","Range"],1,"Median depends on rank. / 中位数取决于排序。"],["Mean of 2,4,6? / 均值？",["2","4","6"],1,"12/3=4."]], kind="stats", day="D07";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function renderQuiz(){ $("quiz").innerHTML=qs.map((q,i)=>'<fieldset><legend>'+esc((i+1)+'. '+q[0])+'</legend>'+q[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('')+'<p id="f'+i+'"></p></fieldset>').join('');$("score").textContent="";}

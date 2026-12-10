@@ -293,8 +293,8 @@ Course / Unidade curricular: Project I
 协调员邮件补充 / 备考调整：
 用20分钟书面说明实现逻辑，40分钟独立修改或修复功能。
 
-### 20:00–20:30 [All 7 courses] 轻量复盘
-Course / Unidade curricular: Fundamentals of Programming | Creative Programming | Fundamentals of Data Science | Digital Aesthetics | Cyberculture | Visual Ergonomics | Project I
+### 20:00–20:30 [All 6 other courses] 轻量复盘
+Course / Unidade curricular: Fundamentals of Programming | Fundamentals of Data Science | Digital Aesthetics | Cyberculture | Visual Ergonomics | Project I
 
 重做最难错题，安排下周补弱。
 完成标准：保存练习/项目证据，记录错题与下一步。
