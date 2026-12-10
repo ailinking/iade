@@ -1,8 +1,10 @@
 # 30-day study plan — Semester 1
 
-26 Nov–25 Dec 2026, Lisbon local time. 09:00, 14:00 and 20:00 sessions; weekly review days and final day lighter. On 22 Dec Project I mock is four hours. Total planned 127.5 hours; this is independent study, not an official timetable.
+26 Nov–25 Dec 2026, Lisbon local time. 09:00, 14:00 and 20:00 sessions; weekly review days and final day lighter. On 22 Dec Project I mock is four hours. Total planned 130.5 hours; this is independent study, not an official timetable.
 
 The original TickTick plan is mirrored below without contact details. Follow course notes → practice → solutions. Actual deadlines take precedence.
+
+**Creative Programming revision (2026-12-10):** current instructor-provided Class 00–07 Unity materials supersede the earlier provisional p5.js-focused preparation. Unity 6000.3 LTS; final/recourse assessment is 100% exam. Prepare multiple choice, written explanations of engine concepts, and code analysis/error identification. Exact exam duration, counts and weights are not confirmed. Past sessions remain historical; the revised D16–D30 plan is authoritative. Original course materials are not reproduced here.
 
 ## Day 01 — 2026-11-26
 
@@ -363,10 +365,10 @@ Course / Unidade curricular: Fundamentals of Data Science
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 
-### 14:00–15:30 [Creative Programming] p5.js 生成艺术
+### 14:00–15:30 [Creative Programming] Class 00–01 Unity 基础与 C# 脚本
 Course / Unidade curricular: Creative Programming
 
-随机性、算法、反馈、美学选择；制作生成图案并能重现。
+Unity Editor, scenes, components, Transform, Sprite Renderer, Collider2D, Rigidbody2D; lifecycle, functions, scope, input, time, component references, collision and trigger, vectors, Mathf and debugging. Implement a minimal movement/collision example; practice MCQ, written explanation and code analysis.
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 ### 20:00–21:00 [Cyberculture] 网络文化：综合案例
@@ -385,10 +387,10 @@ Course / Unidade curricular: Fundamentals of Data Science
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 
-### 14:00–15:30 [Creative Programming] 生成语言与数字标准
+### 14:00–15:30 [Creative Programming] Class 02–03 UI / Canvas / Events
 Course / Unidade curricular: Creative Programming
 
-练习RiTa.js或课堂等效例子；复习数字标准、计算机与算法创意。
+Canvas, EventSystem, render modes, Canvas Scaler, RectTransform, anchors, pivot, TextMeshPro, Image, Button, Slider, sprite import, 9-slicing, layout groups, events and manager scripts. Build a small interactive information panel and practice all three exam formats.
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 ### 20:00–21:00 [Visual Ergonomics] 视觉人因：无障碍
@@ -417,6 +419,12 @@ Course / Unidade curricular: Project I
 协调员邮件补充 / 备考调整：
 结合 FUC 练习3D、图形变换、文字、声音、视频或生成艺术；具体考试工具待教师确认。
 
+### 16:00–17:30 [Creative Programming] Class 04–05 Prefabs 与 Audio
+Course / Unidade curricular: Creative Programming
+
+Prefab/instance, overrides, scene references, serializable data, Instantiate/Destroy, data-driven UI, Scroll View; AudioClip/Source/Listener, Play/PlayOneShot, mixer groups, exposed parameters, logarithmic volume mapping. Implement data-driven UI and volume control; practice all three exam formats.
+完成标准：保存练习/项目证据，记录错题与下一步。
+
 ### 20:00–21:00 [Visual Ergonomics] 视觉人因：多感官设计
 Course / Unidade curricular: Visual Ergonomics
 
@@ -440,6 +448,12 @@ Course / Unidade curricular: Project I
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 
+### 16:00–17:30 [Creative Programming] Class 06–07 Animation 与 Builds
+Course / Unidade curricular: Creative Programming
+
+Coroutine, yield, Lerp, animation curves, Animator, transitions, parameters and keyframes; Build Profiles, Scene List, Player Settings, development builds, packaging and testing. Implement a coroutine and keyframe animation, then build and test. Practice all three exam formats.
+完成标准：保存练习/项目证据，记录错题与下一步。
+
 ### 20:00–21:00 [Digital Aesthetics + Cyberculture + Visual Ergonomics] 理论交叉复习
 Course / Unidade curricular: Digital Aesthetics | Cyberculture | Visual Ergonomics
 
@@ -449,10 +463,10 @@ Course / Unidade curricular: Digital Aesthetics | Cyberculture | Visual Ergonomi
 
 ## Day 20 — 2026-12-15
 
-### 09:00–11:00 [Creative Programming] p5.js 全范围综合练习
+### 09:00–11:00 [Creative Programming] Class 00–07 三题型模拟考试
 Course / Unidade curricular: Creative Programming
 
-独立完成交互、变换、动画、OOP与随机艺术；限时完成并解释。
+60-minute closed-book practice (suggested 20 MCQs, 4 written explanations, 4 code analysis/debugging exercises); 60 minutes to correct and verify in Unity. Self-designed format, not the official exam specification.
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 ### 14:00–15:30 [Project I] 项目文档与笔试答题
@@ -477,7 +491,7 @@ Course / Unidade curricular: Fundamentals of Data Science
 ### 09:00–10:00 [Fundamentals of Programming + Creative Programming + Fundamentals of Data Science] 周测3：综合诊断
 Course / Unidade curricular: Fundamentals of Programming | Creative Programming | Fundamentals of Data Science
 
-C#、p5.js、数据科学各做一组题，按科记录错误。
+C#、Unity Creative Programming (Class 00–07: MCQ, written explanation, code analysis)、数据科学各做一组题，按科记录错误。
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 
@@ -548,7 +562,7 @@ Course / Unidade curricular: Cyberculture
 ### 09:00–11:00 [Creative Programming] 模拟考试3：创意编程
 Course / Unidade curricular: Creative Programming
 
-90分钟独立完成p5.js图形、变换、交互、OOP及生成艺术；30分钟自评。
+90分钟闭卷完成 Unity Class 00–07 综合模拟（MCQ、英文书面解释、代码阅读/找错）；30分钟订正与评分。自拟题型分配，不代表正式试卷。
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 ### 14:00–15:30 [Project I] Project I 实操模拟
@@ -622,10 +636,10 @@ Course / Unidade curricular: Fundamentals of Data Science
 
 ## Day 27 — 2026-12-22
 
-### 09:00–11:00 [Creative Programming] p5.js 模拟口试与实操
+### 09:00–11:00 [Creative Programming] Unity 错题专项与实操验证
 Course / Unidade curricular: Creative Programming
 
-解释push/pop、变换顺序、事件、随机算法、媒体、RiTa.js；独立实现变体。
+依据 D20/D24 错题练习 Unity engine explanations, code tracing, debugging and independent implementation. Verify unclear behaviour in Unity; cover remaining Class 00–07 gaps.
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 ### 14:00–18:00 [Project I] Project I 四小时完整模拟考试
@@ -693,7 +707,7 @@ Course / Unidade curricular: Project I
 ### 20:00–21:00 [All 7 courses] 考前记忆巩固
 Course / Unidade curricular: Fundamentals of Programming | Creative Programming | Fundamentals of Data Science | Digital Aesthetics | Cyberculture | Visual Ergonomics | Project I
 
-复习术语、公式、OOP与p5.js关键概念；准备考试用品与允许材料。
+复习各科术语、公式、OOP与 Unity Creative Programming 关键概念；准备考试用品与允许材料。
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 
