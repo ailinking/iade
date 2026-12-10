@@ -1,6 +1,6 @@
 # Semester 1 — Year 1 · 30 ECTS
 
-[Degree index](../../README.md) · [Assessment and sources](assessment.md) · [30-day study plan](study-plan.md) · [Daily bilingual lessons / 每日双语教程](daily-study/README.md) · [Mock exams](mock-exams/README.md) · [Progress log](progress.md)
+[Knowledge framework / 八科核心知识总览](knowledge-framework.md) · [Degree index](../../README.md) · [Assessment and sources](assessment.md) · [30-day study plan](study-plan.md) · [Daily bilingual lessons / 每日双语教程](daily-study/README.md) · [Mock exams](mock-exams/README.md) · [Progress log](progress.md)
 
 | Course (coordinator naming) | ECTS | Materials |
 |---|---:|---|
@@ -13,6 +13,8 @@
 | [Project I](courses/07-project-i/README.md) | 10 | [Practice](courses/07-project-i/practice.md) · [Solutions](courses/07-project-i/solutions.md) |
 
 **Creative Programming reset:** start from Class 00 of the current Unity syllabus; old materials are withdrawn.
+
+The seven documented courses above total 30 ECTS. The [eight-course framework](knowledge-framework.md) additionally tracks Information Design pending official materials; Mobile Programming remains subject to Academic Office verification.
 
 ## Study method
 

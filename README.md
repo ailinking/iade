@@ -13,6 +13,8 @@ Independent undergraduate study notes and practice, not official IADE materials.
 | 3 | [Semester 5](semesters/05/README.md) | Reserved; syllabus not supplied |
 | 3 | [Semester 6](semesters/06/README.md) | Reserved; syllabus not supplied |
 
+**[Eight-course knowledge framework / 八科核心知识总览](semesters/01/knowledge-framework.md)**
+
 ## How to study
 
 Use the semester index and schedule. Read notes, solve exercises without looking at answers, mark errors, and repeat after 1, 3 and 7 days. English course names match the coordinator's terminology; Chinese explanations support learning and English exam vocabulary.
