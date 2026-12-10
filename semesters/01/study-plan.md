@@ -205,12 +205,6 @@ Course / Unidade curricular: Fundamentals of Data Science
 离散/连续随机变量、密度与分布函数、期望、方差；做课堂题。
 完成标准：保存练习/项目证据，记录错题与下一步。
 
-
-
-
-setup/draw、坐标、图形、颜色、循环；从零写一个动态草图。
-完成标准：保存练习/项目证据，记录错题与下一步。
-
 ### 20:00–21:00 [Digital Aesthetics] 数字美学：数字复制
 Course / Unidade curricular: Digital Aesthetics
 
@@ -223,12 +217,6 @@ Course / Unidade curricular: Digital Aesthetics
 Course / Unidade curricular: Fundamentals of Data Science
 
 概率分布、抽样分布、标准化随机变量与统计推断基础；按课堂材料做题。
-完成标准：保存练习/项目证据，记录错题与下一步。
-
-
-
-
-translate、rotate、scale、push/pop；绘制层级图形并解释变换顺序。
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 ### 20:00–21:00 [Visual Ergonomics] 视觉人因：可用性
@@ -266,16 +254,6 @@ Course / Unidade curricular: Cyberculture
 
 ## Day 12 — 2026-12-07
 
-
-
-JS对象、类、继承、多态、事件驱动；独立写动画对象。
-完成标准：保存练习/项目证据，记录错题与下一步。
-
-
-
-鼠标、键盘、时间变量、多个对象；做可控动画并调试。
-完成标准：保存练习/项目证据，记录错题与下一步。
-
 ### 20:00–21:00 [Digital Aesthetics] 数字美学：艺术运动
 Course / Unidade curricular: Digital Aesthetics
 
@@ -288,12 +266,6 @@ Course / Unidade curricular: Digital Aesthetics
 Course / Unidade curricular: Fundamentals of Data Science
 
 趋势、季节性、经典分解；识别图表模式，完成Campus Online题。
-完成标准：保存练习/项目证据，记录错题与下一步。
-
-
-
-
-练习3D图形、文字、字体、声音、视频；按课堂工具完成一个例子。
 完成标准：保存练习/项目证据，记录错题与下一步。
 
 ### 20:00–21:00 [Visual Ergonomics] 视觉人因：原型与测试
@@ -593,7 +565,7 @@ Course / Unidade curricular: Project I
 
 
 协调员邮件补充 / 备考调整：
-45分钟闭卷回答OOP、算法、图形变换、交互与生成艺术原理；45分钟整理文档及订正。
+
 
 ### 20:00–21:00 [Digital Aesthetics + Cyberculture + Visual Ergonomics] 理论术语中英对照
 Course / Unidade curricular: Digital Aesthetics | Cyberculture | Visual Ergonomics

@@ -1,8 +1,8 @@
-# D14 Answers / 答案
+# D14 Answer key / 答案与评分
 
 ## Answer key / 答案与评分
 
-### Morning / 上午 (20)
+### Morning / 上午 (10 raw points; normalize ×2 for 20)
 
 Q1 (4): mean=(4+6+8+10+12)/5=8; median=8. / 均值、中位数均8。
 
@@ -31,21 +31,7 @@ for d in [data,[4,6,8,10,40]]:
 Q2 (3): ŷ=2×5+3=13; residual=15−13=2. x每增1单位预测y增2单位，不意味着因果。 The slope means that predicted y increases by two units for each one-unit increase in x; it does not establish causality. Each 1 point / 各1分。
 
 Q3 (3): 上升趋势及交替高低（自拟例周期2）；MA=(80+120+100)/3=100；居中移动平均使用预测时尚未知的未来数据，应按时间划分并仅用当时可得特征。 Upward trend with alternating high/low values (a period-two pattern in this synthetic example); moving average=100; centered smoothing uses future observations unavailable at the forecast origin. Use chronological evaluation and features available at prediction time. Each 1 point / 各1分。
-
-Q4 (3): 追踪2分，解释1分。 Two points for trace and one for explanation.
-
-| Frame / 帧 | x | speed |
-|---|---:|---:|
-| 1 | 25 | 5 |
-| 2 | 30 | 5 |
-| 3 | 35 | −5 |
-| 4 | 30 | −5 |
-
-缺少左侧及考虑半径的画布边界，球可离开。 Missing left boundary and radius-aware canvas constraints allow exit.
-
-Q5 (3): 原点(100,100)；局部(20,0)旋转为(0,20)再平移至(100,120)；pop恢复变换，圆仍在(50,50)。 Local origin (100,100); point rotates to (0,20) then translates to (100,120); pop restores state, circle remains at (50,50). Each 1 point / 各1分。 General formula / 通式 x'=tx+20cosθ, y'=ty+20sinθ. At θ=0°, (120,100) / 0度时标记点。
-
-### Q6 and Project I p5.js reference / p5.js参考实现
+### Project I p5.js reference / Project I 专用参考实现
 
 ```javascript
 let x=40, speed=3, paused=false;
@@ -67,7 +53,7 @@ function keyPressed(){
 }
 ```
 
-粘贴到 [p5.js Editor](https://editor.p5js.org/) 的sketch.js，运行、点击、观察两侧、按R。 Run by pasting into sketch.js, click canvas, watch both edges, press R. 球心范围15–385，边界反向，暂停位置不变，R在下一次更新前恢复初始状态。 Expected: centre in [15,385], reverses at bounds, pause freezes x, R restores initial state before the next update. 每帧固定移动；越界查半径截断，暂停查事件，重置查下一次更新。 Movement is per-frame; check radius/clamping if out of bounds, event/state if pause fails, next update if reset seems to move immediately. Q6：画布、移动、双边界、暂停各1分。 One point each.
+粘贴到 [p5.js Editor](https://editor.p5js.org/) 的sketch.js，运行、点击、观察两侧、按R。 Run by pasting into sketch.js, click canvas, watch both edges, press R. 球心范围15–385，边界反向，暂停位置不变，R在下一次更新前恢复初始状态。 Expected: centre in [15,385], reverses at bounds, pause freezes x, R restores initial state before the next update. 每帧固定移动；越界查半径截断，暂停查事件，重置查下一次更新。 Movement is per-frame; check radius/clamping if out of bounds, event/state if pause fails, next update if reset seems to move immediately.
 
 ### Project I written reference / 书面参考
 
@@ -111,13 +97,12 @@ public class ObjectController : MonoBehaviour
 
 状态实验静态答案 / Controller static trace: x=55,70,70 (paused / 暂停),85 (resumed / 恢复); velocity=15 throughout / 速度始终15。
 
-### Seven-course recall references / 七科回忆参考
+### Six-course recall references / 其他六科回忆参考
 
 Programming: 封装控制状态访问，多态让同一操作有不同实现。 Encapsulation controls access to state; polymorphism allows different implementations of a common operation.
 
 Data Science: 相关可由混杂等解释，因果需更多证据与假设。 Association can be explained by confounding or other causes; causal inference requires additional evidence and assumptions.
 
-Creative Programming: setup初始化一次，draw通常重复。 setup runs once per sketch start; draw normally repeats.
 
 Project I: 事件修改状态，更新及绘制读取状态。 Event handlers modify state; update and render read it.
 
@@ -131,12 +116,12 @@ Cyberculture: 排序改变可见性，可能提升相关性也可能集中注意
 
 1. B — The usual unbiased variance estimator for iid samples uses n−1. / 独立同分布样本的常用无偏估计使用n−1。
 
-2. C — pop restores the state saved by push. / pop恢复push保存的状态。
+2. A — Virtual methods and overrides enable runtime dispatch. / 虚方法与重写支持运行时分派。
 
-3. A — Virtual methods and overrides enable runtime dispatch. / 虚方法与重写支持运行时分派。
+3. B — Spatial proximity influences grouping. / 空间接近影响分组。
 
-4. B — Spatial proximity influences grouping. / 空间接近影响分组。
+4. C — Output becomes input again. / 输出再次成为输入。
 
-5. C — Output becomes input again. / 输出再次成为输入。
+每题5分，共20。 Five points per correct answer; total 20. 三项独立20分，目标各≥14，等权平均仅学习诊断非官方成绩。 Each of morning, project and evening has its own 20-point scale. Target ≥14 per part; equal-weight average is an informal diagnostic only, not a school grade.
 
-每题4分，共20。 Four points per correct answer; total 20. 三项独立20分，目标各≥14，等权平均仅学习诊断非官方成绩。 Each of morning, project and evening has its own 20-point scale. Target ≥14 per part; equal-weight average is an informal diagnostic only, not a school grade.
+

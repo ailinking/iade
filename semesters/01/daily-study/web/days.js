@@ -52,22 +52,22 @@ window.IADE_DAYS = [
   {
     "day": "D10",
     "date": "2026-12-05",
-    "title": "Probability, Transformations & Usability",
-    "minutes": 270,
-    "archive": "Adapted / 改编"
+    "title": "Probability & Usability",
+    "minutes": 180,
+    "archive": "Reset / 已清理旧课程"
   },
   {
     "day": "D12",
     "date": "2026-12-07",
-    "title": "Creative Programming: OOP, events & animation · Digital Aesthetics: art movements",
-    "minutes": 270,
-    "archive": "Daily lesson / 当日教程"
+    "title": "Digital Aesthetics: art movements",
+    "minutes": 60,
+    "archive": "Reset / 已清理旧课程"
   },
   {
     "day": "D14",
     "date": "2026-12-09",
-    "title": "Week 02 assessment · Statistics, p5.js & Project I",
+    "title": "Week 02 assessment · Statistics & Project I",
     "minutes": 150,
-    "archive": "Adapted / 改编"
+    "archive": "Reset / 已清理旧课程"
   }
 ];
