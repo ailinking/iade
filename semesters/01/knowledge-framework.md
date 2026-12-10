@@ -17,6 +17,8 @@ This is an independent exam-preparation map, not an official exam specification.
 | [Project I](courses/07-project-i/README.md) 交互媒体项目 | Algorithmic thinking, OOP, graphic transformations, 3D, interaction, animation, event-driven programming, text/media, generative art, implementation, testing, documentation, evaluation | Integrated knowledge, independent interactive project development, written explanation / 综合运用、独立开发交互项目、书面解释 | 10 |
 | Information Design (Design de Informação) 信息设计 | Official syllabus and lecture materials unavailable; do not infer mandatory topics / 正式考纲和课件待取得，不编造必考范围 | Pending instructor confirmation / 待确认 | TBD |
 
+**Learner priority (2026-12-10): Class 04 — Prefabs and Creating UI from Data, especially data-driven instantiation.** Read pp. 13–22 and the original InfoButton/InfoClass, InfoSpawner and InfoWindow scripts; trace InfoClass[] → foreach → Instantiate with Canvas parent → component lookup → assign data/window references → Start registers click and sets label → Clicked → ShowInfo updates shared panel. Practice independently creating at least three data-driven buttons under Scroll View Content, explaining serializable data, references, layout and Destroy vs SetActive. Include targeted MCQ, written explanation and code tracing/error identification in D20/D24; retest implementation in D27. Keep all other classes, courses and scheduled sessions unchanged. This priority reflects learner preference, not confirmed exam weighting.
+
 ## 2. Examination and study priority / 考试与优先级
 
 Priorities are study-planning judgments based on credit weight, dependencies and assessment format, not official marks or guaranteed questions.

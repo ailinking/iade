@@ -397,6 +397,8 @@ Prefab/instance, overrides, scene references, serializable data, Instantiate/Des
 
 Read the data-driven UI scripts, scene/prefab, and volume-slider example; trace creation, events, references and logarithmic volume conversion. / 以课堂范例训练实例化、信息展示与音量换算。
 
+**Learner priority (2026-12-10): Class 04 — Prefabs and Creating UI from Data, especially data-driven instantiation.** Read pp. 13–22 and the original InfoButton/InfoClass, InfoSpawner and InfoWindow scripts; trace InfoClass[] → foreach → Instantiate with Canvas parent → component lookup → assign data/window references → Start registers click and sets label → Clicked → ShowInfo updates shared panel. Practice independently creating at least three data-driven buttons under Scroll View Content, explaining serializable data, references, layout and Destroy vs SetActive. Include targeted MCQ, written explanation and code tracing/error identification in D20/D24; retest implementation in D27. Keep all other classes, courses and scheduled sessions unchanged. This priority reflects learner preference, not confirmed exam weighting.
+
 ### 20:00–21:00 [Visual Ergonomics] 视觉人因：多感官设计
 Course / Unidade curricular: Visual Ergonomics
 
