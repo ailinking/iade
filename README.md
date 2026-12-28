@@ -28,3 +28,7 @@ Public repository: do not commit private correspondence, personal records, restr
 ## Study Studio — HTML learning portal
 
 Open **[index.html](index.html)** in a local browser after cloning or downloading the entire repository. The portal provides a 30-day navigation, combined bilingual HTML lessons, embedded interactive labs, collapsible answers and local completion tracking. No build or server required. GitHub's file viewer shows source rather than running the site. [Content contract](semesters/01/daily-study/web/CONTENT-CONTRACT.md).
+
+## 仓库更新与 CI 豁免（2026-12-28）
+
+经所有者确认，本仓库为个人记录／知识资料库，不启用 GitHub Actions 或 AAO Tencent CI，不创建 `.github/aao-ci.yml`，不要求远端 CI 验收。普通记录更新完成适用的本地格式、去重、来源和敏感信息检查后，可直接提交 `main`，并核验远端 Commit SHA。既有隐私、安全及数据边界不变；未经所有者另行授权，不得自动增加远端 CI。
